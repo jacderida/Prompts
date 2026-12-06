@@ -70,9 +70,17 @@ The issue relates to the code in this directory, so you should inspect the sourc
 idea of what may be causing the problem. There are several repositories in this directory, each
 representing a different crate that makes up the solution for the Autonomi network.
 
-<PROVIDE ELASTICSEARCH DETAILS IF RELEVANT>
-<PROVIDE INFLUX DETAILS IF RELEVANT>
-<PROVIDE ANY OTHER ACCESS IF RELEVANT>
+The logs for our own fleet are available in an Elasticsearch instance. That can be accessed via these
+environment variables:
+```
+ANT_PROD_01_ES_API_KEY
+ANT_PROD_01_ES_URL
+```
+We also collect some metrics in Influx that can be accessed via these environment variables:
+```
+ANT_PROD_01_INFLUX_API_KEY
+ANT_PROD_01_INFLUX_URL
+```
 
 When we've reached a shared understanding, the implementation issue should be created in the
 `TARGET_PROJECT` in the `TARGET_TEAM` team and have the `afk` label applied.

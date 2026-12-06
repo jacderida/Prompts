@@ -39,9 +39,17 @@ Stop orienting as soon as you can name the candidate causes and say what evidenc
 apart. These investigations normally concern the production network, which is already running, so
 nothing in this session or the next may change anything on it.
 
-<PROVIDE ELASTICSEARCH DETAILS IF RELEVANT>
-<PROVIDE INFLUX DETAILS IF RELEVANT>
-<PROVIDE ANY OTHER ACCESS IF RELEVANT>
+The logs for our own fleet are available in an Elasticsearch instance. That can be accessed via these
+environment variables:
+```
+ANT_PROD_01_ES_API_KEY
+ANT_PROD_01_ES_URL
+```
+We also collect some metrics in Influx that can be accessed via these environment variables:
+```
+ANT_PROD_01_INFLUX_API_KEY
+ANT_PROD_01_INFLUX_URL
+```
 
 ## The interview
 
