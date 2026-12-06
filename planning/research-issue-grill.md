@@ -57,7 +57,7 @@ print any questions before all the facts are in.
 2. Read the research issue format at
    `/home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-research-from-issue/issue-format.md`.
    Every issue you create must follow it exactly. If the file does not exist, stop and tell the
-   user: the antops `research` job type (INFRA-847) has not landed yet.
+   user to update their antops checkout with `git pull`.
 3. Read the skill beside it, `SKILL.md`, so you know what the job already fixes and do not ask about
    it: the results comment, the evidence standard, the deviations record, "Further questions", the
    secret rules, cloud teardown, and the default boundaries.
