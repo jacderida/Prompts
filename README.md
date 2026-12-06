@@ -3,6 +3,41 @@
 Prompts for planning and carrying out work tracked in Linear. Each takes a Linear issue number and
 reads everything else from the issue.
 
+## Placeholders
+
+`claunch` sends a prompt file whole as the first message of a session. The only thing it fills in is
+a line of the exact form `NAME=<PLACEHOLDER>`:
+
+- `LINEAR_ISSUE_NUMBER=<PLACEHOLDER>` is filled with the issue the session is started for.
+- Any other `NAME=<PLACEHOLDER>`, such as `TARGET_TEAM`, is given with `--set NAME=VALUE` or asked
+  for at launch.
+
+Don't use any other placeholder form, and don't leave a filled-in value behind. claunch refuses a
+prompt that still contains `PLACEHOLDER` anywhere after filling. Anything a session needs beyond
+these values comes from the issue. Every prompt also starts with frontmatter that gives its `name`
+and `description`, which the claunch picker shows.
+
+## `Prompt to use:` line
+
+Every planning, `hitl` or coordination issue starts with a line that names the prompt to run it
+with. claunch reads it to suggest that prompt:
+
+```
+**Prompt to use:** `<prompt-name>`
+```
+
+| Issue type | Prompt it names |
+| -- | -- |
+| Planning issue | The planning prompt that suits it |
+| `hitl` issue that is not a planning issue | `hitl-task` |
+| `Coordination: ...` issue | `coordinate-plan` |
+| `Planning coordination: ...` issue | `coordinate-breakdown` |
+| Testnet issue from `investigation-findings-grill` | `plan-testnet-grill` |
+| `afk` issue | None, because antops runs them |
+
+The prompt is named by the `name` in its frontmatter. Every prompt that creates one of these issues
+tells the agent to write the line.
+
 ## Workspaces
 
 There are two Linear workspaces: work and personal. The personal workspace mirrors the work
