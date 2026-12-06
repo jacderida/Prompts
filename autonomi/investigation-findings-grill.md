@@ -143,7 +143,12 @@ create an issue in the `TESTNET_PROJECT` project in the `TESTNET_TEAM` team with
 label. State the question the
 run must answer, the hypotheses or fix it concerns, and the observations that would answer it.
 Leave the test procedure and acceptance criteria to the testnet planning session. If the run
-validates a fix, mark it as blocked by the implementation issue.
+validates a fix, mark it as blocked by the implementation issue. The first line of its description
+must name the prompt for that planning session, in this exact form:
+
+```
+**Prompt to use:** `plan-testnet-grill`
+```
 
 **A further investigation.** If more desk investigation is needed, post a new comment on
 `LINEAR_ISSUE_NUMBER` beginning `## Investigation Brief`, in the same structure as the existing

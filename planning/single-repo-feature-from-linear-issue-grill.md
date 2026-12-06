@@ -83,6 +83,14 @@ should *not* be part of the coordinator issue, since they are to be considered s
 not part of the implementation solution. The purpose of this issue is for a human to start another
 agent session to keep track of the work and do small checks and reviews on the progress. We can
 always use Opus 5 for the model for the coordinator. Title the issue "Coordination: <subject>".
+The first line of its description must name the prompt that will be used to carry it out, in this
+exact form:
+
+```
+**Prompt to use:** `coordinate-plan`
+```
+
+The `afk` implementation issues do not get this line, because antops runs them.
 
 For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. This is a smaller feature, so the document should be sized to

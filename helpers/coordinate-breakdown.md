@@ -148,7 +148,11 @@ These are bookkeeping. Do them without asking.
 - If a result shows that a part is missing, or that something needs investigating before a later
   session can decide it, do not work it out here. Say so, and suggest a planning or research issue.
   Once I agree, create it in the right project with the right labels, written to stand on its own,
-  and add it to the table and the order.
+  and add it to the table and the order. If it is a planning issue or a `hitl` issue, the first
+  line of its description must name the prompt that will be used to carry it out, in this exact
+  form: ``**Prompt to use:** `<prompt-name>` ``. A planning issue names the planning prompt in
+  `~/projects/Prompts` that suits it, by its frontmatter `name`, and any other `hitl` issue names
+  `hitl-task`. An `afk` issue does not get the line, because antops runs it.
 
 ### Updating the coordination issue
 

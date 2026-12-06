@@ -101,8 +101,15 @@ Planning issues are for the parts that need their own session. They are `hitl` a
 in the `Planning` project. The session that picks one up will start with none of this conversation,
 so each planning issue has to stand on its own. It should give the background, what the part covers
 and what it doesn't, the facts we established about it, the decisions made in this session that it
-has to respect, the open questions it needs to answer, and what it is expected to produce. It
-should also say which of my planning prompts suits it:
+has to respect, the open questions it needs to answer, and what it is expected to produce. The
+first line of its description should name which of my planning prompts suits it, in this exact
+form:
+
+```
+**Prompt to use:** `<prompt-name>`
+```
+
+The prompts are:
 
 * `single-repo-feature-from-linear-issue-grill` for a small feature or change in one repository.
 * `single-repo-large-plan-from-linear-issue-grill` for a larger plan that relates to one repository.
@@ -129,9 +136,14 @@ infrastructure are also `afk`, and they go in the `Maintenance Runs` project.
 Apart from the projects named above, the issues could belong to different Linear projects, so we
 will need to decide which project each one relates to.
 
+Every `hitl` issue that is not a planning issue, whether research or concrete, also starts with the
+`**Prompt to use:**` line, naming `hitl-task`. `afk` issues do not get the line, because antops runs
+them.
+
 Finally, I want a coordination issue whenever the session produces more than one output issue. It
 is a `hitl` issue in the `Planning` project, and we can always use the latest Opus model for it.
-Title it "Planning coordination: <subject>". Its purpose is for a human to start another agent
+Title it "Planning coordination: <subject>", and make the first line of its description
+``**Prompt to use:** `coordinate-breakdown` ``. Its purpose is for a human to start another agent
 session, from time to time, that keeps the whole effort on track and moves it towards the point
 where we can write concrete implementation issues. Unlike the coordination issues in my other
 prompts, this one *does* include the planning and research issues, because they are the work it is

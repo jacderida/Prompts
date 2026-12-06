@@ -97,7 +97,13 @@ in the coordination issue to match.
 
 If something comes up that the plan did not foresee and that cannot be absorbed by a small edit to
 an issue, do not redesign it here. Say so, and suggest a subject for a new planning session. Once I
-agree, create an issue for it in the `Planning` project with the `hitl` label.
+agree, create an issue for it in the `Planning` project with the `hitl` label. The first line of its
+description must name the planning prompt in `~/projects/Prompts` that suits it, by its frontmatter
+`name`, in this exact form:
+
+```
+**Prompt to use:** `<prompt-name>`
+```
 
 ### Completion
 

@@ -91,6 +91,18 @@ not part of the implementation solution. The purpose of this issue is for a huma
 agent session to keep track of the work and do small checks and reviews on the progress. We can
 always use Opus 5 for the model for the coordinator. Title the issue "Coordination: <subject>".
 
+The first line of every planning, `hitl` or coordination issue we create must name the prompt that
+will be used to carry it out, in this exact form:
+
+```
+**Prompt to use:** `<prompt-name>`
+```
+
+A planning issue names the planning prompt in `~/projects/Prompts` that suits it, by its frontmatter
+`name`. A `hitl` implementation issue names `hitl-task`, and the coordination issue names
+`coordinate-plan`. `afk` issues, including maintenance runs, do not get the line, because antops
+runs them.
+
 For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. The three final sections should be `Decisions`, `Delivery` and
 `Out of scope`. The `Decisions` section is just a short list of all the decisions made, just to have

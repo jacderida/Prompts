@@ -68,6 +68,17 @@ also need some maintenance runs to make some changes to infrastructure; those ar
 written for an agent to carry them out unattended. Each of the issues could span different Linear
 projects, so we'll need to decide what project an issue will relate to.
 
+The first line of every planning or `hitl` issue we create must name the prompt that will be used to
+carry it out, in this exact form:
+
+```
+**Prompt to use:** `<prompt-name>`
+```
+
+A planning issue names the planning prompt in `~/projects/Prompts` that suits it, by its frontmatter
+`name`, and a `hitl` implementation issue names `hitl-task`. `afk` issues, including maintenance
+runs, do not get the line, because antops runs them.
+
 If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now as we begin the
 planning.
 
