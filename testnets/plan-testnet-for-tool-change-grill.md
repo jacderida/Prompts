@@ -8,7 +8,7 @@ planning exercise, then any tooling change or specific testnet run can be carrie
 modest model.
 ---
 
-SAORSA_TESTNET_REGISTRY_PR_NUMBER=80
+LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
 
 Interview the user relentlessly until you reach a shared understanding about the subject in
 question, which is in the section below. Map this as a **design tree**: every decision branches into
@@ -58,7 +58,12 @@ your facts, including waiting for any delegated agents to finish.
 
 I need to plan a testnet run for a change that was made to this deployment tool, for the purpose of
 testing the change before it is used in the larger testnet run for which the change/feature was
-made. The change in question was implemented in PR #`SAORSA_TESTNET_REGISTRY_PR_NUMBER`.
+made. Read Linear issue `LINEAR_ISSUE_NUMBER`, with its comments and relations. It is a planning
+issue, usually in the `Planning` project, and it gives the number of the PR that implemented the
+change in question.
+
+If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now as we begin the
+planning.
 
 I need you to look at the changes and help me plan an appropriate testnet run for them. We need to
 plan and reach a shared understanding to establish a specification for the testnet run, according to
@@ -80,3 +85,7 @@ When we have this specification, we can raise a Linear issue for it in the `Test
 We need to produce the specification in such a way that it can run unattended by an agent, without
 any human input. Once we have that, the `afk` label should be applied to the issue, which signifies
 that it can run unattended.
+
+When the issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a link to it and
+a human-readable summary of the decisions we made in this session. Finally, set
+`LINEAR_ISSUE_NUMBER` to `Done`.

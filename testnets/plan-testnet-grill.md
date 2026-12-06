@@ -8,6 +8,8 @@ issue in the `Testnet Runs` project. It is worth using a more powerful model for
 exercise, then any tooling change or specific testnet run can be carried out by a more modest model.
 ---
 
+LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
+
 Interview the user relentlessly until you reach a shared understanding about the subject in
 question, which is in the section below. Map this as a **design tree**: every decision branches into
 the decisions that hang off it.
@@ -55,11 +57,12 @@ gathered all your facts, including waiting for any delegated agents to finish.
 ---
 
 I need to plan a testnet run for a set of changes that may span several crates. The source code for
-all the crates are in this directory and the relevant branches are checked out. Here are the
-relevant PRs:
-```
-<PLACEHOLDER>
-```
+all the crates are in this directory and the relevant branches are checked out. Read Linear issue
+`LINEAR_ISSUE_NUMBER`, with its comments and relations. It is a planning issue, usually in the
+`Planning` project, and it lists the relevant PRs.
+
+If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now as we begin the
+planning.
 
 I need you to look at the changes and help me plan a testnet run for them. We need to plan and reach
 a shared understanding to establish a specification for the testnet run, according to the template
@@ -89,3 +92,7 @@ If we need any changes for the deployment tool, these can be raised as a Linear 
 `Infrastructure` project, and again these should also be written to be carried out unattended by an
 agent and thus have the `afk` label applied. For this issue we should decide what model label to
 apply based on how comprehensive the changes are.
+
+When the issues have been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with links to them
+and a human-readable summary of the decisions we made in this session. Finally, set
+`LINEAR_ISSUE_NUMBER` to `Done`.

@@ -1,11 +1,13 @@
 ---
 name: production-maintenance-issue-grill
 description: Grill the user to establish a plan for a production maintenance run. The details of
-what the user wants to achieve from the run will be specified in the section below the questionnaire
-description. The aim will be to create a Linear issue in the `Maintenance Runs` project which an
-agent will then carry out in an unattended fashion. It could be worth using a more powerful model
-for this planning exercise, then the run can be carried out with a more modest model.
+what the user wants to achieve from the run will be specified in a Linear issue. The aim will be to
+create a Linear issue in the `Maintenance Runs` project which an agent will then carry out in an
+unattended fashion. It could be worth using a more powerful model for this planning exercise, then
+the run can be carried out with a more modest model.
 ---
+
+LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
 
 Interview the user relentlessly until you reach a shared understanding about the subject in
 question, which is in the section below. Map this as a **design tree**: every decision branches into
@@ -50,9 +52,18 @@ questions before the all the facts are in.
 
 ---
 
-<MAINTENANCE DESCRIPTION PLACEHOLDER>
+I want you to read Linear issue `LINEAR_ISSUE_NUMBER`, with its comments and relations. It is a
+planning issue, usually in the `Planning` project, describing what I want to achieve from the
+maintenance run.
+
+If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now as we begin the
+planning.
 
 The aim is to create a Linear issue in the `Maintenance Runs` project which will have a description
 that enables an agent to carry out the maintenance in an unattended way. It should have the `afk`
 label applied to it. Look at a recent issue in the same project to get an idea of how the issue
 should be composed.
+
+When the maintenance run issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a
+link to it and a human-readable summary of the decisions we made in this session. Finally, set
+`LINEAR_ISSUE_NUMBER` to `Done`.
