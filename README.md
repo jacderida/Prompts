@@ -1,0 +1,23 @@
+# Prompts
+
+Prompts for planning and carrying out work tracked in Linear. Each takes a Linear issue number and
+reads everything else from the issue.
+
+## Workspaces
+
+There are two Linear workspaces: work and personal. The personal workspace mirrors the work
+conventions exactly: the same statuses, the same `afk` and `hitl` labels, the same `model` and
+`repo` label groups, and the same project names. A prompt that names only those conventions, and
+not a particular team, works unchanged in either workspace.
+
+| Folder | Workspace |
+| -- | -- |
+| `planning/` | Either. Issues are created on the team of the issue being planned, or on `TARGET_TEAM`. |
+| `helpers/` | Either. |
+| `autonomi/` | Work only. These prompts are about the Autonomi network. |
+| `testnets/` | Work only. These prompts plan Autonomi testnets. |
+
+Work-only prompts are not made workspace-aware; use them only in work sessions.
+
+Outside this folder, the `weekly-report` skill (`~/.claude/skills/weekly-report`) is also work-only.
+It hard-codes the `v2.0` team and its work projects.

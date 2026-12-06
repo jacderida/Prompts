@@ -69,7 +69,7 @@ print any questions before all the facts are in.
 - Which research destinations are configured: the `[repos.*]` tables with `type = "research"` in
   `~/.config/antops/config.toml`, and the labels in Linear's `repo` label group. The catch-all is
   `chris-oneil-findings` (`jacderida/findings`). A destination the user wants that is not configured
-  must be raised: it needs onboarding (a GitLab project, a label, a table) before the job can run.
+  must be raised: it needs onboarding (a repository, a label, a table) before the job can run.
 - Any other issues in the `Research` project that overlap with this research.
 - Which variable names exist in `~/.config/antops/research.env`. Check them only with
   `grep -o '^NAME=' ~/.config/antops/research.env` or a count; never print the file or a value.
@@ -110,9 +110,10 @@ print any questions before all the facts are in.
 
 ## When the user confirms a shared understanding
 
-1. Create each research issue in the `Research` project on the Infrastructure team, written exactly
-   in the format, with the labels `afk`, the chosen model, and the destination's `repo` label. Put
-   detail meant only for the agent in a collapsible `Agent notes` section at the end.
+1. Create each research issue in the `Research` project on the team of `LINEAR_ISSUE_NUMBER`,
+   written exactly in the format, with the labels `afk`, the chosen model, and the destination's
+   `repo` label. Put detail meant only for the agent in a collapsible `Agent notes` section at the
+   end.
 2. Add the blocking relations agreed.
 3. Comment on `LINEAR_ISSUE_NUMBER` with a short human-readable summary: the issues created, the
    decisions made, the grants given, and anything the user must do before submitting (a credential
