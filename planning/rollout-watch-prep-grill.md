@@ -1,3 +1,11 @@
+---
+name: rollout-watch-prep-grill
+description: Grill the user to plan the rollout watch for a production release. Reads the release
+issue for its PRs, looks at the changes in each, and agrees verification instructions that agents
+can follow using saorsa-deploy, Elasticsearch logs and Influx metrics. The result is written into
+the description of the rollout watch issue.
+---
+
 Grill the user relentlessly about a plan for the release rollout watch.
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design
