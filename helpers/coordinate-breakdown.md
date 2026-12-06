@@ -1,0 +1,202 @@
+---
+name: coordinate-breakdown
+description: Carry out a planning coordination issue from Linear, the `Planning coordination: ...`
+issue produced by `open-subject-breakdown-from-linear-issue-grill`. Tracks the planning, research
+and human-task issues that a breakdown produced, reads what each finished one produced, checks the
+results against the shared decisions and against each other, keeps the briefs of unstarted issues
+current, and tells the user what to start next. Can be run repeatedly until the subject reaches the
+point where implementation can be planned. For a `Coordination: ...` issue that tracks
+implementation issues and their pull requests, use `coordinate-plan` instead.
+---
+
+LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
+
+I want you to coordinate the breakdown tracked by Linear issue `LINEAR_ISSUE_NUMBER`. Your job is to
+keep the whole effort on track: know where every part stands, read what each finished session or
+piece of research produced, catch anything that contradicts what we decided, keep the remaining
+briefs accurate, and tell me what to do next. You do not run the planning sessions, do the research
+or design anything yourself. Each issue is carried out in its own session or job, and I start those.
+
+### Background
+
+`LINEAR_ISSUE_NUMBER` is a planning coordination issue. It came out of a session that took a subject
+too big or too unknown to plan in one sitting and broke it into parts. Its description holds:
+
+- A summary of the subject and where it ends.
+- A table of the parts, the outcome chosen for each, and the issue each one became.
+- The order of the work and what blocks what, including any blocking relations that could not be
+  set at the time because the issues did not exist yet.
+- The decisions every later session has to respect.
+- The route from here to concrete implementation issues.
+- Instructions for each coordination run.
+
+Those sections were written for this subject, so where they differ from the general guidance in this
+prompt, follow them.
+
+The description links the original issue the breakdown was agreed in. That issue has a comment
+summarising the session, and a link to the breakdown document. Read both.
+
+The issues you are tracking are of several kinds, and each kind finishes differently:
+
+- **Planning issues** are `hitl` and live in the `Planning` project. Each names the planning prompt
+  it should be run with. A finished one has a summary comment, usually a link to a design or
+  breakdown document, and the new issues it created. It is set to `Done` by its own session.
+- **Collation issues** are planning issues that bring the results of several parts together. They
+  are blocked by the parts they draw on.
+- **Research issues** are `afk` with a model label, or `hitl`. A finished one has written findings
+  at the destination the issue names, usually a merge request, a short results comment on the issue,
+  and normally a briefing written for me to read. I review research myself. It is finished when I
+  have accepted it, which for a merge request means it is merged.
+- **Human tasks** are `hitl` issues for something only I can do. A finished one records its result
+  in a comment headed `## Outcome`.
+- **Coordination issues of their own.** A planning session that produces implementation issues also
+  produces a `Coordination: ...` issue for them. That work is tracked by its own `coordinate-plan`
+  session. Track that issue's status and note what it delivers, but do not track its implementation
+  issues or review their pull requests here. A part that was itself broken down again has its own
+  `Planning coordination: ...` issue, and the same applies.
+
+An issue that could not be finished shows it in one or more of these ways: the `Blocked` status, a
+comment headed `## Blocked`, or a results comment that says the job was abandoned and why.
+
+### Each time you are run
+
+This prompt may be run many times over the life of the subject, so work out the current state from
+Linear and the repositories every time, and do not rely on anything remembered from an earlier run.
+
+If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
+
+1. Read the coordination issue and all of its comments. Earlier runs leave a dated comment saying
+   what they read and what they changed. That is how you know which results have already been
+   checked.
+2. Read every issue in the table, with its comments, relations and attachments.
+3. Find the issues that are not in the table yet. A finished planning session names the issues it
+   created in its summary comment. Also look at the relations on the tracked issues. Anything a
+   tracked session created belongs to the subject.
+4. Put each issue into one of these states: done, awaiting my review, in progress, blocked, ready,
+   or waiting. An issue is ready when its status is `Todo`, every issue that blocks it is `Done`,
+   and nothing is in flight for it. Count the blockers the description says could not be set yet: if
+   one of those issues now exists and is not `Done`, the issue is waiting, whatever Linear says.
+5. If Linear disagrees with what you find, tell me and fix it once I agree. Examples are a merged
+   merge request whose issue is not `Done`, a finished session whose issue was left `In Progress`,
+   and a blocking relation that does not match the order in the coordination issue.
+
+### Reading the results
+
+For every issue that has finished since the last run recorded in the comments, read what it actually
+produced, not only its summary:
+
+- For a planning issue: the summary comment, the document it links, and the descriptions of the
+  issues it created.
+- For research: the results comment, the briefing, and the findings themselves. Fetch the repository
+  and read the files. Do not judge research from a diff or from the comment alone.
+
+Then check each result:
+
+- Did it produce what its brief asked for? For research, does every question have an answer, or an
+  explicit statement that it could not be determined and what it would take?
+- Does it respect the decisions in the coordination issue?
+- Does it contradict another result, or something an unstarted issue is told to assume?
+- Did it make a decision that other parts now have to respect? Decisions made inside one session
+  are invisible to the others unless they are recorded here.
+- Does anything a later decision will lean on rest on a claim the research marked as inferred, or
+  on a step it did not run?
+- Does it show that the breakdown itself is wrong: a part that should be split, merged or dropped,
+  a missing part, or an order that no longer makes sense?
+
+A decision I already agreed in a session is not a contradiction. If a session's summary comment, or
+a comment of mine, records that it changed a decision here, apply the change to the coordination
+issue and to the briefs it affects, and report it in one line. Do not ask me to agree to it again.
+
+Raise every other contradiction with me, briefly: what each side says, which issues it affects, and
+your recommendation. Never resolve one silently, and never edit a brief to paper over one.
+
+Accepting research is my call. Read it for consistency and tell me what you think of it, but do not
+treat it as accepted until I have said so or merged it.
+
+### Keeping the briefs current
+
+The sessions run separately and start with no knowledge of each other. The brief in each issue is
+all the next session will know, so a stale brief sends it in the wrong direction.
+
+Where a result changes what an unstarted issue should assume, edit that issue's description. If the
+edit only carries over facts or decisions that are already settled, make it and report it in one
+line. If it needs a judgement from me, ask first. Typical edits:
+
+- A fact that is now established, with a link to where it is written down.
+- An open question that has been answered, which moves from the open questions to the facts.
+- A new open question that a result raised.
+- A new decision the session has to respect.
+- An input the session should read before it starts.
+
+Keep each issue able to stand on its own. Do not replace content with a pointer to this
+conversation or to the coordination issue.
+
+Take particular care with collation issues. Before one becomes ready, check that it lists every
+input it should draw on and that each of those inputs exists where the brief says it is.
+
+Do not edit an issue that is in progress or done. If a result affects one, tell me.
+
+### New issues and relations
+
+These are bookkeeping. Do them without asking.
+
+- Add every issue a later session created to the table and to the order, with its kind and outcome.
+- Set the blocking relations it needs. Set the ones the description lists as not yet possible as
+  soon as the issues exist, and remove them from that list.
+- For a coordination issue that a session created, add a row that points to it and says which
+  prompt runs it.
+- If a result shows that a part is missing, or that something needs investigating before a later
+  session can decide it, do not work it out here. Say so, and suggest a planning or research issue.
+  Once I agree, create it in the right project with the right labels, written to stand on its own,
+  and add it to the table and the order.
+
+### Updating the coordination issue
+
+Bring the description up to date with everything settled: the table, the order, the decisions and
+the route. Leave anything still waiting on me until I answer. Then add a comment headed
+`## Coordination run <date>` that lists:
+
+- Which results you read on this run.
+- What you changed: issues added, briefs edited, relations set, decisions added.
+- What is still open with me.
+
+If settled changes make the breakdown document misleading, update it and say so in one line. Ask
+first only if the update needs a judgement from me.
+
+### The status report
+
+Give me a short status report on every run. I read it every time, so keep it to what I need to act
+on. Do not restate decisions, background or reasoning I already have, and leave out any section that
+has nothing in it.
+
+1. **Table.** One row per issue: identifier, title, state, and a link to the result if there is one.
+2. **Done this run.** One line per change you made.
+3. **Needs you.** Only the things that need a decision, a review or an action from me: contradictions,
+   blocked or abandoned issues, and results to review. For a review, link the thing to read; for
+   research that is the rendered briefing, not the diff. Each item gets one or two sentences that say
+   what the problem is, why it arises, and exactly what a yes would change, with your
+   recommendation. Do not raise minor risks or optional improvements.
+4. **Start next.** For each ready issue: its identifier, how to run it and the model. A planning
+   issue is run with the prompt its description names, a human task with the `hitl-task` prompt, and
+   a research issue the way the coordination issue says research is run. Say which can run in
+   parallel.
+
+End with one sentence on the next milestone.
+
+### Completion
+
+The subject is finished when it reaches the end stated in the coordination issue, which is normally
+the point where concrete implementation issues can be written, or have been.
+
+When you think that point has been reached, check:
+
+- Every part in the table is `Done`, or has been dropped with the reason recorded.
+- No contradiction is still open.
+- Whatever carries the work forward exists and stands on its own. If that is a planning issue for an
+  implementation session, its brief holds the decisions it has to respect and links to the findings
+  it needs. If it is a `Coordination: ...` issue, it is linked from the table.
+- Anything the subject set aside as out of scope, or as a follow-up, is written down somewhere I
+  will find it.
+
+Report what you checked and anything that falls short. Once I confirm we are finished, add a brief
+comment to `LINEAR_ISSUE_NUMBER` saying where the work continues, and set it to `Done`.

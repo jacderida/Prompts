@@ -1,0 +1,95 @@
+---
+name: single-repo-feature-from-linear-issue-grill
+description: Grill the user to turn a planning issue with open questions into fully specified
+implementation issues that can be picked up by an agent to be implemented in an unattended fashion.
+Use a powerful model for this planning, then scale back to something smaller for the implementation,
+which should be done in another session. This skill/prompt should run from the repository the new
+feature/change relates to.
+---
+
+LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
+TARGET_TEAM=<PLACEHOLDER>
+TARGET_PROJECT=<PLACEHOLDER>
+
+Interview the user relentlessly until you reach a shared understanding about the subject in
+question, which is in the section below. Map this as a **design tree**: every decision branches into
+the decisions that hang off it.
+
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already
+settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the
+whole frontier in one round: number each question and give your recommended answer. Then wait for
+the user's answers before the next round.
+
+Format a round like so:
+```
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+
+➡️ <your recommended answer>
+
+---
+
+❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+
+➡️ <your recommended answer>
+```
+
+Each round the user answers reshapes the tree: settled decisions push the frontier outward and
+unblock questions that depended on them. Recompute the frontier and ask the next round. A question
+whose answer depends on another question still open in this round belongs to a _later_ round, not
+this one.
+
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the
+environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for
+anything you could look up yourself. Don't block on it: a running exploration is an unsettled
+prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest
+of the frontier now. The _decisions_ are the user's: put each to them and wait.
+
+The session is done when the frontier is empty: every branch of the design tree visited, nothing
+left silently assumed. Do not act on it until the user confirms you have reached a shared
+understanding.
+
+Before printing the question list, it will be helpful for the user if you print a brief overview of
+the planning issue and any relevant facts you obtained by inspecting the source code. Try to use
+fairly simple prose without excessive use of parentheses. Also hold printing the question list until
+you have gathered all your facts, including waiting for any delegated agents to finish.
+
+---
+
+I want you to read Linear issue `LINEAR_ISSUE_NUMBER`. This issue describes an idea for a feature or
+change we would like to turn into one or more fully-specified implementation issues without any open
+questions. The new issues should be written in such a way an agent could implement them unattended.
+We need to finish the planning in this session and reach a shared understanding.
+
+If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now as we begin the
+planning.
+
+The feature/change relates to the code in this repository, so you should inspect the source to get
+an initial idea of how we would go about implementing it.
+
+We will need to establish which model to use for the implementation.
+
+When we've reached a shared understanding, the implementation issues should be created in the
+`TARGET_PROJECT` in the `TARGET_TEAM` team and have the `afk` label applied, along with any
+blocking relationships between them. We should also apply the chosen model as a label. Then a brief
+comment should be added to the original planning issue with a human-readable summary of what we did
+and the decisions we made in this session. I would also like us to produce a human-readable web
+artifact of the agreed design, and the link for that should also be persisted in the comment.
+Finally, the original planning issue should be set to `Done`.
+
+If we end up with multiple output issues, I also want us to produce a coordinating issue in the same
+`TARGET_PROJECT`. This issue should be a fairly brief `hitl` issue summarising the implementation
+and listing all the issues to take it to completion, though it's important to say, planning issues
+should *not* be part of the coordinator issue, since they are to be considered separately and are
+not part of the implementation solution. The purpose of this issue is for a human to start another
+agent session to keep track of the work and do small checks and reviews on the progress. We can
+always use Opus 5 for the model for the coordinator. Title the issue "Coordination: <subject>".
+
+For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+some light text to describe them. This is a smaller feature, so the document should be sized to
+match: cover the agreed design for the solution without padding it out. The three final sections
+should be `Decisions`, `Delivery` and `Out of scope`. The `Decisions` section is just a short list
+of all the decisions made, just to have those documented for quick reference. The `Delivery`
+section should list all the output issues and any blocking relationships between them. If more than
+two issues were produced, a diagram to illustrate those relationships could also be helpful. The
+`Out of scope` section should list anything we considered but decided was not appropriate for this
+planning session and may have to be addressed at some later point.
