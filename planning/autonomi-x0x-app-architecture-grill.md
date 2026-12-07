@@ -91,9 +91,10 @@ first round.
    are decided, open or missing, and the facts from the inputs that bear most on the open ones. Use
    plain prose and tables. Do not print the first round until you have all your facts, including
    from any sub-agents you dispatched.
-3. The first round opens with the user describing the application, building on the issue's
-   "The application" section. Ask what you need to know to fill in its purpose, users, data and
-   scale. The dimensions come after that, because most of them depend on it.
+3. The issue's "The application" section is the full description of the application, and the
+   session starts from it. If something the dimensions depend on is missing or unclear, such as the
+   data it holds or its scale, ask about it in the first round, before the dimensions that depend
+   on it.
 
 ## During the session
 

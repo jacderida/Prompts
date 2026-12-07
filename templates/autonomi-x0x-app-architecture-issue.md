@@ -10,8 +10,9 @@ conversation that produced it.
 
 ## How to fill it in
 
-- **The application section** says what is known about the application. It can be thin. The session
-  opens with the user describing the application, and this section is the starting point for that.
+- **The application section** is the full description of the application. The session starts from
+  it and does not ask for the description again, so describe everything the architecture depends
+  on.
 - **The dimensions** are the aspects of the architecture to be decided. Every dimension stays in the
   issue, and each one says exactly one of these:
   - **Decided:** the decision, and why, or where it was made.
@@ -42,8 +43,7 @@ a deadline.
 
 ## The application
 
-What it does, who uses it, the data it holds, and the scale it has to handle. Say what is still to be
-described in the session.
+What it does, who uses it, the data it holds, and the scale it has to handle.
 
 ## Inputs
 
