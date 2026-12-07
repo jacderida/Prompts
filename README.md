@@ -38,6 +38,16 @@ with. claunch reads it to suggest that prompt:
 The prompt is named by the `name` in its frontmatter. Every prompt that creates one of these issues
 tells the agent to write the line.
 
+## Issue templates
+
+Some planning prompts expect their issue to have a set shape. The shape is kept as a template in
+`templates/`, which a person or a breakdown session copies and fills in to write the issue. The
+prompt reads the issue, not the template.
+
+| Template | Prompt that carries out the issue |
+| -- | -- |
+| `templates/autonomi-x0x-app-architecture-issue.md` | `autonomi-x0x-app-architecture-grill` |
+
 ## Workspaces
 
 There are two Linear workspaces: work and personal. The personal workspace mirrors the work
@@ -51,6 +61,7 @@ not a particular team, works unchanged in either workspace.
 | `helpers/` | Either. |
 | `autonomi/` | Work only. These prompts are about the Autonomi network. |
 | `testnets/` | Work only. These prompts plan Autonomi testnets. |
+| `templates/` | Either. Not prompts: issue templates. |
 
 Work-only prompts are not made workspace-aware; use them only in work sessions.
 

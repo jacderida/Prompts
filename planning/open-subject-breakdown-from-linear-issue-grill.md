@@ -114,6 +114,9 @@ The prompts are:
 * `single-repo-feature-from-linear-issue-grill` for a small feature or change in one repository.
 * `single-repo-large-plan-from-linear-issue-grill` for a larger plan that relates to one repository.
 * `multi-repo-large-plan-from-linear-issue-grill` for a plan that spans repositories.
+* `autonomi-x0x-app-architecture-grill` for deciding the architecture of an application to be built
+  on Autonomi and x0x, before any code exists. Write that planning issue from the template in
+  `~/projects/Prompts/templates/autonomi-x0x-app-architecture-issue.md`.
 * `open-subject-breakdown-from-linear-issue-grill`, this prompt again, if the part is still too
   big or too unknown to plan in one session.
 
