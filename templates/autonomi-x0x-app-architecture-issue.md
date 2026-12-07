@@ -13,6 +13,9 @@ conversation that produced it.
 - **The application section** is the full description of the application. The session starts from
   it and does not ask for the description again, so describe everything the architecture depends
   on.
+- **The scope can be a first version.** The application does not have to be mapped out in full. If
+  the aim is a minimum viable product, describe that, and list the features planned for later
+  separately, so the session can avoid choices that would block them without designing them.
 - **The dimensions** are the aspects of the architecture to be decided. Every dimension stays in the
   issue, and each one says exactly one of these:
   - **Decided:** the decision, and why, or where it was made.
@@ -44,6 +47,9 @@ a deadline.
 ## The application
 
 What it does, who uses it, the data it holds, and the scale it has to handle.
+
+If this is a first version, such as a minimum viable product, say so. Describe what is in it, and
+list separately what is planned for later.
 
 ## Inputs
 

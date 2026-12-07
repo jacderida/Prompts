@@ -110,6 +110,9 @@ first round.
   - make a provisional decision now, and name what would confirm it during implementation; or
   - settle it with research before implementation starts.
   Recommend the first unless being wrong would be costly to undo.
+- Design for the scope the issue describes. If it describes a first version, such as a minimum
+  viable product, decide the architecture for that version. Use the features planned for later only
+  to avoid choices that would block them, and name any such choice. Do not design those features.
 - Do not design the implementation. Components, boundaries and the choices for each dimension
   belong here. Modules, tasks and issue-sized work belong to the implementation planning session.
 
