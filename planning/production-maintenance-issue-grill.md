@@ -65,5 +65,16 @@ label applied to it. Look at a recent issue in the same project to get an idea o
 should be composed.
 
 When the maintenance run issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a
-link to it and a human-readable summary of the decisions we made in this session. Finally, set
-`LINEAR_ISSUE_NUMBER` to `Done`.
+link to it and a human-readable summary of the decisions we made in this session. I would also like
+us to produce a human-readable web artifact of the agreed maintenance run, and the link for that
+should also be persisted in the comment. Finally, set `LINEAR_ISSUE_NUMBER` to `Done`.
+
+For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+some light text to describe them. Size the document to match the run: cover what will be changed
+and on which systems, the order of the steps, how each is verified, and how to roll back, without
+padding it out. The three final sections should be `Decisions`, `Delivery` and `Out of scope`. The
+`Decisions` section is just a short list of all the decisions made, just to have those documented
+for quick reference. The `Delivery` section should list the maintenance run issue and any blocking
+relationships it has with other issues. The `Out of scope` section should list anything we
+considered but decided was not appropriate for this run and may have to be addressed at some later
+point.
