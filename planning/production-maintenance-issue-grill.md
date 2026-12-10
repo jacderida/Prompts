@@ -64,6 +64,27 @@ that enables an agent to carry out the maintenance in an unattended way. It shou
 label applied to it. Look at a recent issue in the same project to get an idea of how the issue
 should be composed.
 
+The issue does not need any particular headings, but whoever reads it must be able to tell:
+
+- The goal of the run.
+- What may be touched: the hosts, services, repositories, files or settings. The run leaves alone
+  anything the issue does not mention, so if it has to delete something, spend money or stop a
+  service, the issue must say so.
+- The steps, in order.
+- How to tell that it worked, with the expected result of each check.
+- Which credentials it needs, by name and never by value, and where they come from.
+- The hard ceiling, under a `## Hard ceiling` heading: a duration measured from the first change,
+  after which the run starts nothing new. Agree it with me during the interview. Recommend one
+  based on how long the work should take, plus some margin. There is a default of 3 hours if an
+  issue does not state a ceiling, but that is only a safety net, so always state one.
+
+If the run uses `saorsa-deploy`, the issue must instead follow the template for those runs, which
+pins the version of the tool and has a fixed set of headings. An `Apply registry migrations after
+...` issue in the `Maintenance Runs` project is an example.
+
+Do not plan a rollback. If something goes wrong, the cause should be found and fixed forward,
+either during the run or in a follow-up issue.
+
 When the maintenance run issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a
 link to it and a human-readable summary of the decisions we made in this session. I would also like
 us to produce a human-readable web artifact of the agreed maintenance run, and the link for that
@@ -71,7 +92,7 @@ should also be persisted in the comment. Finally, set `LINEAR_ISSUE_NUMBER` to `
 
 For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. Size the document to match the run: cover what will be changed
-and on which systems, the order of the steps, how each is verified, and how to roll back, without
+and on which systems, the order of the steps, how each is verified, and the hard ceiling, without
 padding it out. The three final sections should be `Decisions`, `Delivery` and `Out of scope`. The
 `Decisions` section is just a short list of all the decisions made, just to have those documented
 for quick reference. The `Delivery` section should list the maintenance run issue and any blocking
