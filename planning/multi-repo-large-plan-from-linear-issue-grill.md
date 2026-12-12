@@ -68,6 +68,16 @@ also need some maintenance runs to make some changes to infrastructure; those ar
 written for an agent to carry them out unattended. Each of the issues could span different Linear
 projects, so we'll need to decide what project an issue will relate to.
 
+Every `afk` implementation issue targets one repository and carries that repository's label from
+the `repo` label group, which is how antops knows where to run it. Work that spans repositories is
+one issue per repository, with blocking relationships wherever one needs another merged first. A
+repository with no `repo` label has not been onboarded to antops. Do not guess a label for it:
+raise a planning issue to onboard it, naming `antops-repo-onboarding-grill` as its prompt. Write
+that repository's issues without a `repo` label, and say in each that it waits on the onboarding.
+
+An implementation issue can go in whatever project suits the work, except `Testnet Runs`,
+`Maintenance Runs` and `Research`, which belong to the run types and to research.
+
 The first line of every planning or `hitl` issue we create must name the prompt that will be used to
 carry it out, in this exact form:
 

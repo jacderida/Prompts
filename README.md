@@ -29,6 +29,7 @@ with. claunch reads it to suggest that prompt:
 | Issue type | Prompt it names |
 | -- | -- |
 | Planning issue | The planning prompt that suits it |
+| Planning issue to onboard a repository to antops | `antops-repo-onboarding-grill` |
 | `hitl` issue that is not a planning issue | `hitl-task` |
 | `Coordination: ...` issue | `coordinate-plan`; `coordinate-watch` can also be run on it (below) |
 | `Planning coordination: ...` issue | `coordinate-breakdown` |

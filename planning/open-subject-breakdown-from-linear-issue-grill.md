@@ -117,6 +117,8 @@ The prompts are:
 * `autonomi-x0x-app-architecture-grill` for deciding the architecture of an application to be built
   on Autonomi and x0x, before any code exists. Write that planning issue from the template in
   `~/projects/Prompts/templates/autonomi-x0x-app-architecture-issue.md`.
+* `antops-repo-onboarding-grill` for onboarding a repository to antops, so that `afk` issues can
+  run on it.
 * `open-subject-breakdown-from-linear-issue-grill`, this prompt again, if the part is still too
   big or too unknown to plan in one session.
 
@@ -138,6 +140,16 @@ infrastructure are also `afk`, and they go in the `Maintenance Runs` project.
 
 Apart from the projects named above, the issues could belong to different Linear projects, so we
 will need to decide which project each one relates to.
+
+Every `afk` implementation issue targets one repository and carries that repository's label from
+the `repo` label group, which is how antops knows where to run it. Work that spans repositories is
+one issue per repository, with blocking relationships wherever one needs another merged first. A
+repository with no `repo` label has not been onboarded to antops. Do not guess a label for it:
+raise a planning issue to onboard it, naming `antops-repo-onboarding-grill` as its prompt. Write
+that repository's issues without a `repo` label, and say in each that it waits on the onboarding.
+
+An implementation issue can go in whatever project suits the work, except `Testnet Runs`,
+`Maintenance Runs` and `Research`, which belong to the run types and to research.
 
 Every `hitl` issue that is not a planning issue, whether research or concrete, also starts with the
 `**Prompt to use:**` line, naming `hitl-task`. `afk` issues do not get the line, because antops runs

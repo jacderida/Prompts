@@ -68,6 +68,16 @@ an initial idea of how we would go about implementing it.
 
 We will need to establish which model to use for the implementation.
 
+Every `afk` implementation issue targets one repository and carries that repository's label from
+the `repo` label group, which is how antops knows where to run it. Work that spans repositories is
+one issue per repository, with blocking relationships wherever one needs another merged first. A
+repository with no `repo` label has not been onboarded to antops. Do not guess a label for it:
+raise a planning issue to onboard it, naming `antops-repo-onboarding-grill` as its prompt. Write
+that repository's issues without a `repo` label, and say in each that it waits on the onboarding.
+
+`TARGET_PROJECT` can be whatever project suits the work, except `Testnet Runs`, `Maintenance Runs`
+and `Research`, which belong to the run types and to research.
+
 When we've reached a shared understanding, the implementation issues should be created in the
 `TARGET_PROJECT` in the `TARGET_TEAM` team and have the `afk` label applied, along with any
 blocking relationships between them. We should also apply the chosen model as a label. Then a brief
