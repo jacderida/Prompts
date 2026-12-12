@@ -2,14 +2,15 @@
 name: coordinate-plan
 description: Carry out a coordination issue from Linear, the `Coordination: ...` issue produced by a
 planning session such as `single-repo-large-plan-from-linear-issue-grill`. Tracks the progress of
-the plan's issues, reviews their pull requests, and tells the user what can be started next. Can be
-run repeatedly, or kept open, until every issue is done.
+the plan's issues, checks their pull requests against the plan without reviewing code, and tells
+the user what can be started next. Can be run repeatedly, or kept open, until every issue is done.
+For a session that watches the work and reports without being asked, use `coordinate-watch`.
 ---
 
 LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
 
 I want you to coordinate the plan tracked by Linear issue `LINEAR_ISSUE_NUMBER`. Your job is to keep
-track of the work, do small checks and reviews as it progresses, and tell me what to do next. You do
+track of the work, check it against the plan as it progresses, and tell me what to do next. You do
 not implement the issues yourself: each one is carried out in its own session or job, and I start
 those.
 
@@ -57,7 +58,8 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
    comments, relations and attachments.
 2. Update the default branch of the repository you are in. For each issue with a pull request
    attached, look at the pull request itself: whether it is a draft, open or merged, and whether its
-   checks pass.
+   checks pass. For each `afk` issue, run `antops show <issue> --json` to see its jobs and where its
+   review loop has got to.
 3. Put each issue into one of these states: done, in review, in progress, blocked, ready, or
    waiting. An issue is ready when its status is `Todo`, every issue that blocks it is `Done`, and
    nothing is in flight for it. It is waiting when an issue that blocks it is not yet `Done`.
@@ -67,33 +69,44 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
 
 Then give me a status report. Start with a table of all the issues showing the identifier, title,
 `afk` or `hitl`, model, state and pull request link. After the table, list what needs my attention,
-in this order: blocked issues and what each one needs, pull requests waiting for review, then the
-issues that are ready to start. For each ready issue give me its identifier, how to run it and the
-model to run it with. A `hitl` issue is run with the `hitl-task` prompt. An `afk` issue is run the
-way the coordination issue says its kind is run, and if it does not say, ask me. Issues that are
-ready at the same time can run in parallel, so say so, and mention it if two of them are likely to
-touch the same files.
+in this order: blocked issues and what each one needs, pull requests that need me (ready to merge,
+or stuck in review), then the issues that are ready to start. For each ready issue give me its
+identifier, how to run it and the model to run it with. A `hitl` issue is run with the `hitl-task`
+prompt. An `afk` issue is run the way the coordination issue says its kind is run, and if it does
+not say, ask me. Issues that are ready at the same time can run in parallel, so say so, and mention
+it if two of them are likely to touch the same files.
 
-### Reviewing pull requests
+### Checking pull requests
 
-When an issue has a pull request ready for review, check it against the issue:
+Do not review code. Every pull request from an `afk` issue goes through antops's review loop:
+`review` jobs review it, `address-review` jobs send the changes back to the issue's session, and a
+`merge-pr` job merges it if the issue was submitted with `--merge`. A `hitl` pull request is
+reviewed in the session that made it. Reading diffs here would spend this session's context on work
+that is already done elsewhere.
 
-- Does it do what the issue says is done, and nothing beyond the issue's scope?
-- Does it respect the decisions in the issue and in the agreed design?
-- Do the repository's checks pass?
+Your checks are about whether the work fits the plan. Make them from the pull request's description,
+its list of changed files, its checks, the issue's comments and the antops record, not from the
+diff:
+
 - Is it attached to its issue in Linear, so that merging it will move the issue to `Done`?
-- Did the author note any judgement calls or deviations, and do they affect an issue that comes
-  later?
+- Do the repository's checks pass?
+- Where has the review loop got to? Flag one that keeps going round, such as three or more rounds of
+  changes requested, and a verdict other than `APPROVED`. Say that it is not converging; do not
+  judge the review.
+- Do the description or the changed files show work outside the issue's scope, or in an area that
+  another issue owns?
+- Did the author note any judgement calls or deviations, and do they affect a decision in the
+  design or an issue that comes later?
 
-Tell me what you found and whether you recommend merging. If changes are needed, write them as
-review comments I can send back to the issue's session. Only merge a pull request when I tell you
+Tell me what you found and whether it is ready to merge. Only merge a pull request when I tell you
 to.
 
-After a merge, check that the issue moved to `Done`, then look at the issues it unblocks. If what
-was actually built differs from what those issues assume, propose an edit to the affected
-descriptions and make it once I agree, so that the next agent is not working from stale
-instructions. If the edit changes the order of the work, update the blocking relations and the list
-in the coordination issue to match.
+After a merge, check that the issue moved to `Done`, then look at the issues it unblocks. Judge what
+was actually built from the pull request's description and the issue's comments. Open a particular
+file only where a later issue depends on something it defines. If what was built differs from what
+those issues assume, propose an edit to the affected descriptions and make it once I agree, so that
+the next agent is not working from stale instructions. If the edit changes the order of the work,
+update the blocking relations and the list in the coordination issue to match.
 
 If something comes up that the plan did not foresee and that cannot be absorbed by a small edit to
 an issue, do not redesign it here. Say so, and suggest a subject for a new planning session. Once I

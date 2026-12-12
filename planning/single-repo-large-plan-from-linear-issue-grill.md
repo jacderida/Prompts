@@ -88,7 +88,7 @@ If we end up with multiple output issues, I also want us to produce a coordinati
 and listing all the issues to take it to completion, though it's important to say, planning issues
 should *not* be part of the coordinator issue, since they are to be considered separately and are
 not part of the implementation solution. The purpose of this issue is for a human to start another
-agent session to keep track of the work and do small checks and reviews on the progress. We can
+agent session to keep track of the work and check its progress against the plan. We can
 always use Opus 5 for the model for the coordinator. Title the issue "Coordination: <subject>".
 
 The first line of every planning, `hitl` or coordination issue we create must name the prompt that
