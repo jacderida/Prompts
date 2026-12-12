@@ -30,10 +30,15 @@ with. claunch reads it to suggest that prompt:
 | -- | -- |
 | Planning issue | The planning prompt that suits it |
 | `hitl` issue that is not a planning issue | `hitl-task` |
-| `Coordination: ...` issue | `coordinate-plan` |
+| `Coordination: ...` issue | `coordinate-plan`; `coordinate-watch` can also be run on it (below) |
 | `Planning coordination: ...` issue | `coordinate-breakdown` |
 | Testnet issue from `investigation-findings-grill` | `plan-testnet-grill` |
 | `afk` issue | None, because antops runs them |
+
+`coordinate-watch` is a companion to `coordinate-plan`, not a replacement. It is kept open while the
+work runs, follows the plan's antops jobs and Linear, and reports progress and problems without
+being asked. It never reviews code, and it hands anything that needs more reading back to
+`coordinate-plan`.
 
 The prompt is named by the `name` in its frontmatter. Every prompt that creates one of these issues
 tells the agent to write the line.
@@ -62,6 +67,7 @@ not a particular team, works unchanged in either workspace.
 | `autonomi/` | Work only. These prompts are about the Autonomi network. |
 | `testnets/` | Work only. These prompts plan Autonomi testnets. |
 | `templates/` | Either. Not prompts: issue templates. |
+| `scripts/` | Either. Not prompts: scripts that prompts run, such as the watcher behind `coordinate-watch`. |
 
 Work-only prompts are not made workspace-aware; use them only in work sessions.
 
