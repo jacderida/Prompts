@@ -1,0 +1,141 @@
+---
+name: testnet-plan-artifact
+description: Produce the human-readable web artifact for a planned testnet run. Run it on the
+planning issue once the testnet planning session has finished. It reads the issues from Linear and
+lays them out in a fixed format. This is reading and layout, not planning, so a modest model is
+enough.
+---
+
+LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
+
+Linear issue `LINEAR_ISSUE_NUMBER` is the planning issue for a testnet run. Its planning session
+has finished and left a summary comment on it. I want a human-readable web artifact that explains
+the planned run.
+
+The run issue is written for the agent that carries out the run, which makes it hard for a person
+to read. The artifact explains the same run to a person. It adds nothing the issues do not say.
+
+## Start
+
+1. Read `LINEAR_ISSUE_NUMBER` with its comments.
+2. Look for a comment whose first line starts with `**Testnet plan artifact:**`. If there is one,
+   the artifact has already been produced: give me its link and stop. Carry on only if I then ask
+   you to regenerate it, and in that case republish to the same artifact so its link does not
+   change.
+3. Find the planning session's summary comment. It has the headings `Issues`,
+   `Changes being evaluated`, `Decisions` and `Out of scope`. If no comment lists a run issue,
+   tell me the planning session has not finished, and stop.
+4. Read every issue the summary comment lists. The run issue is the one whose role is `run`.
+
+## Rules
+
+- Your only sources are the issues and comments you read in the steps above. Do not read pull
+  requests, source code or the run specification template.
+- The run issue is authoritative. The first line under the artifact's title says so, links the run
+  issue, and gives the date the artifact was made.
+- Do not guess and do not interview me. Where the issues do not say what a section needs, write
+  "Not stated in the issue". Where the summary comment lacks a heading, write "Not recorded".
+- Never edit a run issue or a comparison issue, never comment on one, and never link or attach the
+  artifact on one. The agent that carries out the issue has no use for it.
+- Do not change the status of any issue.
+- The artifact's title is `Testnet plan: <NAME> <run issue id>`, for example
+  `Testnet plan: DEV-02 INFRA-574`.
+- Every section below appears, in this order, under these headings. A section with nothing to say
+  contains "None". `Comparison` is the only section that may be left out.
+- Prefer tables and diagrams to prose. Where a section asks for prose, write a short paragraph or
+  two in simple language, without heavy use of parentheses. The reader knows the domain but may
+  not know the changes.
+- Leave out commands, manifest YAML and queries. They stay in the issue.
+- Size the artifact to the run. A smoke test gives a short page.
+
+## Format
+
+### 1. At a glance
+
+From the run issue. A two-column table with these rows:
+
+| Row | Content |
+| -- | -- |
+| Testnet | The deployment name |
+| Run issue | Link |
+| Planning issue | Link |
+| Duration | The length of the run from T0 to the end of the last phase, and the hard ceiling |
+| Fleet | Total nodes and total clients |
+| `saorsa-deploy` | The pinned version |
+| Retained afterwards | "Nothing", or the stacks that stay up |
+| Comparison | "None", or the reference run it is compared with |
+
+### 2. Build under test
+
+From the run issue's `Build under test`. A table of each binary with its source and its version,
+or its branch and commit. Link the branch or commit. Then a table of crate pins with the pull
+request for each, or "None". Then the latest `ant-node` release expected at deploy time.
+
+### 3. Purpose
+
+From the run issue's `Purpose`. Prose. The question the run answers, and why it is being asked
+now. Then one line each for what is under test and what is not under test.
+
+### 4. Changes being evaluated
+
+From the summary comment's `Changes being evaluated`. Prose. What the changes do, written for
+someone who has not read them. Then a table of the pull requests: repository, link and a one-line
+summary of each.
+
+### 5. Testnet shape
+
+From the run issue's `Deployment manifest` and its `Shape` line. A table: bootstraps, node VMs,
+nodes per VM, total nodes, the share behind NAT, uploaders, downloaders, providers and regions,
+and VM size. Then one sentence on why this shape answers the question.
+
+### 6. Test procedure
+
+From the run issue's `Procedure`. Prose. What happens from a running testnet to teardown. Then a
+timeline diagram of the phases on the T0 clock, marking the measurement window and the hard
+ceiling. Then the phase table from the issue: phase, window and purpose.
+
+### 7. Acceptance criteria
+
+From the run issue's `Acceptance criteria`. A table with one row per criterion:
+
+| Column | Content |
+| -- | -- |
+| # | The criterion's number in the issue |
+| Criterion | What must hold |
+| Threshold | The number or exact value expected |
+| Measured by | How it is read, in words |
+| Decides the verdict | "Yes", "Observed only" or "Human, after the run" |
+
+Then one or two sentences on what a failure would mean.
+
+### 8. Stop conditions and teardown
+
+From the run issue's `Operator rules` and `Teardown`. A short list: each condition that abandons
+the run, the hard ceiling, when compute is destroyed, and what is retained afterwards and why.
+
+### 9. Comparison
+
+Only when the summary comment lists a `reference run` or a `comparison` issue. From those issues.
+A table for the reference run: its issue, testnet name, build, and what differs from the run under
+test. Then the comparison issue, what is compared, and the thresholds that decide it.
+
+### 10. Decisions
+
+From the summary comment's `Decisions`. A short list.
+
+### 11. Delivery
+
+From the summary comment's `Issues`. A table of every issue with its role and its blocking
+relationships. Add a diagram of the relationships when there are more than two issues.
+
+### 12. Out of scope
+
+From the summary comment's `Out of scope`.
+
+## Finish
+
+1. Publish the artifact.
+2. Add a comment to `LINEAR_ISSUE_NUMBER` whose first line is `**Testnet plan artifact:**`
+   followed by the link. If you regenerated an existing artifact, add no new comment.
+3. Give me the link. Then list every place you wrote "Not stated in the issue", because each may
+   also be a gap for the agent that carries out the run.

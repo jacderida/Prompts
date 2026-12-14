@@ -1,11 +1,11 @@
 ---
 name: plan-testnet-for-tool-change-grill
 description: Grill the user to establish a plan for a testnet run to test changes made to the
-saorsa-deploy tool. This prompt should be used from the `saorsa-testnet-registry` repository, whic
-contains a specification for a testnet run. We should develop this specification, then create a new
-Linear issue in the `Testnet Runs` project. It is worth using a more powerful model for this
-planning exercise, then any tooling change or specific testnet run can be carried out by a more
-modest model.
+saorsa-deploy tool. This prompt should be used from the `saorsa-testnet-registry` repository. The
+specification for a testnet run is a template in the antops checkout. We should develop this
+specification, then create a new Linear issue in the `Testnet Runs` project. It is worth using a
+more powerful model for this planning exercise, then any tooling change or specific testnet run can
+be carried out by a more modest model.
 ---
 
 LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
@@ -66,9 +66,15 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now a
 planning.
 
 I need you to look at the changes and help me plan an appropriate testnet run for them. We need to
-plan and reach a shared understanding to establish a specification for the testnet run, according to
-the template that is in the directory of the source code for the deployment tool, which was also
-added as a working directory for this session.
+plan and reach a shared understanding to establish a specification for the testnet run. The
+specification follows the template at:
+
+```
+/home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-testnet-from-issue/testnet-run-spec.md
+```
+
+Read it now, before the interview, and build the run around it. The run issue must follow it
+exactly. If the file does not exist, stop and tell me to update my antops checkout with `git pull`.
 
 Generally a small testnet will be adequate for these tooling changes, something like 100-200 nodes,
 and it won't need a long duration. We just need to establish that the change works OK; this is like
@@ -84,8 +90,20 @@ Some things you should bear in mind:
 When we have this specification, we can raise a Linear issue for it in the `Testnet Runs` project.
 We need to produce the specification in such a way that it can run unattended by an agent, without
 any human input. Once we have that, the `afk` label should be applied to the issue, which signifies
-that it can run unattended.
+that it can run unattended. Agree with me during the interview which model label to apply to the run
+issue. Recommend one based on the anticipated complexity of the run.
 
-When the issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a link to it and
-a human-readable summary of the decisions we made in this session. Finally, set
-`LINEAR_ISSUE_NUMBER` to `Done`.
+When the issues have been created, add a comment to `LINEAR_ISSUE_NUMBER` with a human-readable
+summary of the session. A later session builds the run's web artifact from this comment, so give
+it exactly these four headings:
+
+- `Issues`: each issue we created, with a link, its role (`run`, `reference run`, `comparison` or
+  `tool change`) and any blocking relationships between them.
+- `Changes being evaluated`: the overview of the changes that you printed before the interview, in
+  simple prose, corrected for anything we learned since, with a link to each PR.
+- `Decisions`: the decisions we made in this session.
+- `Out of scope`: anything we considered and left out of this run.
+
+Then set `LINEAR_ISSUE_NUMBER` to `Done`. Do not produce a web artifact yourself. Finish by telling
+me to run the `testnet-plan-artifact` prompt on `LINEAR_ISSUE_NUMBER`, which produces it in its own
+session.

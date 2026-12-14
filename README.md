@@ -41,6 +41,11 @@ work runs, follows the plan's antops jobs and Linear, and reports progress and p
 being asked. It never reviews code, and it hands anything that needs more reading back to
 `coordinate-plan`.
 
+`testnet-plan-artifact` is not named by any issue. Run it on a testnet planning issue once its
+planning session has finished. It reads the run issue and the planning session's summary comment,
+and produces a human-readable web artifact of the planned run. It records the link in a comment on
+the planning issue, and does nothing if that comment is already there.
+
 The prompt is named by the `name` in its frontmatter. Every prompt that creates one of these issues
 tells the agent to write the line.
 

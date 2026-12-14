@@ -2,10 +2,10 @@
 name: plan-testnet-grill
 description: Grill the user to establish a plan for a testnet run for a set of changes that may cut
 across several crates. All the crates in question will have the relevant branches checked out in
-this directory. There is also a reference to the directory for the testnet deployment tool, which
-provides a specification for the run. We should develop this specification, then create a new Linear
-issue in the `Testnet Runs` project. It is worth using a more powerful model for this planning
-exercise, then any tooling change or specific testnet run can be carried out by a more modest model.
+this directory. The specification for the run is a template in the antops checkout. We should
+develop this specification, then create a new Linear issue in the `Testnet Runs` project. It is
+worth using a more powerful model for this planning exercise, then any tooling change or specific
+testnet run can be carried out by a more modest model.
 ---
 
 LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
@@ -65,9 +65,15 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now a
 planning.
 
 I need you to look at the changes and help me plan a testnet run for them. We need to plan and reach
-a shared understanding to establish a specification for the testnet run, according to the template
-that is in the directory of the source code for the deployment tool, which was also added as a
-working directory for this session.
+a shared understanding to establish a specification for the testnet run. The specification follows
+the template at:
+
+```
+/home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-testnet-from-issue/testnet-run-spec.md
+```
+
+Read it now, before the interview, and build the run around it. The run issue must follow it
+exactly. If the file does not exist, stop and tell me to update my antops checkout with `git pull`.
 
 It may be the case that the deployment tool itself will need changes to accommodate the run; we
 should also consider those as part of this planning session.
@@ -86,13 +92,25 @@ Some things you should bear in mind:
 When we have this specification, we can raise a Linear issue for it in the `Testnet Runs` project.
 We need to produce the specification in such a way that it can run unattended by an agent, without
 any human input. Once we have that, the `afk` label should be applied to the issue, which signifies
-that it can run unattended. For the testnet run issue, apply the `claude-opus-5` label.
+that it can run unattended. Agree with me during the interview which model label to apply to each
+run issue and comparison issue. Recommend one based on the anticipated complexity of the run.
 
 If we need any changes for the deployment tool, these can be raised as a Linear issue in the
 `Infrastructure` project, and again these should also be written to be carried out unattended by an
 agent and thus have the `afk` label applied. For this issue we should decide what model label to
 apply based on how comprehensive the changes are.
 
-When the issues have been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with links to them
-and a human-readable summary of the decisions we made in this session. Finally, set
-`LINEAR_ISSUE_NUMBER` to `Done`.
+When the issues have been created, add a comment to `LINEAR_ISSUE_NUMBER` with a human-readable
+summary of the session. A later session builds the run's web artifact from this comment, so give
+it exactly these four headings:
+
+- `Issues`: each issue we created, with a link, its role (`run`, `reference run`, `comparison` or
+  `tool change`) and any blocking relationships between them.
+- `Changes being evaluated`: the overview of the changes that you printed before the interview, in
+  simple prose, corrected for anything we learned since, with a link to each PR.
+- `Decisions`: the decisions we made in this session.
+- `Out of scope`: anything we considered and left out of this run.
+
+Then set `LINEAR_ISSUE_NUMBER` to `Done`. Do not produce a web artifact yourself. Finish by telling
+me to run the `testnet-plan-artifact` prompt on `LINEAR_ISSUE_NUMBER`, which produces it in its own
+session.
