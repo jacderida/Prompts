@@ -25,7 +25,12 @@ to read. The artifact explains the same run to a person. It adds nothing the iss
 3. Find the planning session's summary comment. It has the headings `Issues`,
    `Changes being evaluated`, `Decisions` and `Out of scope`. If no comment lists a run issue,
    tell me the planning session has not finished, and stop.
-4. Read every issue the summary comment lists. The run issue is the one whose role is `run`.
+4. Read every issue the summary comment lists. The run issue is the one whose role is `run`. The
+   roles are `run`, `reference run`, `comparison`, `tool change`, `maintenance run`, `coordination`
+   and `follow-up planning`. Only `run`, `reference run` and `comparison` feed the sections above
+   the `Delivery` section. The other roles appear in `Delivery` only, with their role as the
+   comment gives it. A maintenance run is placed before or after the run as the comment says. If a
+   role is not one of these, show it as written and do not guess what it means.
 
 ## Rules
 

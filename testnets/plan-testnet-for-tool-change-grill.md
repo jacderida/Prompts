@@ -93,12 +93,32 @@ any human input. Once we have that, the `afk` label should be applied to the iss
 that it can run unattended. Agree with me during the interview which model label to apply to the run
 issue. Recommend one based on the anticipated complexity of the run.
 
+Usually the run is the only issue. If the plan needs more, such as a maintenance run before it to
+prepare something or after it to clean up, raise each as its own issue however small. A maintenance
+run goes in the `Maintenance Runs` project, is `afk`, and carries the hard ceiling and the other
+sections that `production-maintenance-issue-grill` describes. Agree its model label with me.
+
+Whenever the plan produces more than one issue, also propose a coordination issue: a `hitl` issue in
+the `Infrastructure Extensions` project, titled `Coordination: <subject>`, related to every issue it
+lists, whose first line is:
+
+```
+**Prompt to use:** `coordinate-watch`
+```
+
+Agree its model label with me, recommending `claude-opus-5`. Its description has these sections: a
+`Summary`; an `Issues` table with order, issue, kind (`afk` or `hitl`), model, the exact
+`antops submit <job type> <issue>` command and blockers; `Order`; `Checks to make by hand`; and
+`Done means`. I may decline it, but you must propose it.
+
 When the issues have been created, add a comment to `LINEAR_ISSUE_NUMBER` with a human-readable
 summary of the session. A later session builds the run's web artifact from this comment, so give
 it exactly these four headings:
 
-- `Issues`: each issue we created, with a link, its role (`run`, `reference run`, `comparison` or
-  `tool change`) and any blocking relationships between them.
+- `Issues`: each issue we created, with a link, its role and any blocking relationships between
+  them. The role is one of `run`, `reference run`, `comparison`, `tool change`, `maintenance run`,
+  `coordination` or `follow-up planning`. Say whether a maintenance run comes before or after the
+  `run`. Use these words exactly and do not invent others.
 - `Changes being evaluated`: the overview of the changes that you printed before the interview, in
   simple prose, corrected for anything we learned since, with a link to each PR.
 - `Decisions`: the decisions we made in this session.

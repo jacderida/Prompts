@@ -96,16 +96,68 @@ that it can run unattended. Agree with me during the interview which model label
 run issue and comparison issue. Recommend one based on the anticipated complexity of the run.
 
 If we need any changes for the deployment tool, these can be raised as a Linear issue in the
-`Infrastructure` project, and again these should also be written to be carried out unattended by an
-agent and thus have the `afk` label applied. For this issue we should decide what model label to
-apply based on how comprehensive the changes are.
+`Infrastructure Extensions` project, and again these should also be written to be carried out
+unattended by an agent and thus have the `afk` label applied. For this issue we should decide what
+model label to apply based on how comprehensive the changes are.
+
+### Maintenance runs
+
+The plan may need work that is neither the run nor a change to the tool, such as publishing a build
+or a dummy release the run depends on, proving a publishing step with a dry run first, or removing
+what the run left behind. Raise each of these as a maintenance run: one issue per step, however
+small, because a cleanup that is not an issue gets forgotten. A maintenance run goes in the
+`Maintenance Runs` project, is `afk`, and carries the hard ceiling and the other sections that a
+maintenance run needs, as `production-maintenance-issue-grill` describes. Look for them during the
+interview: ask what must exist before the run starts and what must be removed after it. Agree the
+model label for each with me, recommending one by how complex the step is. Block the run on the
+maintenance runs that come before it, and block each cleanup on the run.
+
+### Coordination issue
+
+Whenever the plan produces more than one issue, propose a coordination issue as well. That includes
+a plan with only a tool change and a run, because the run cannot start until the change is done.
+The coordination issue is the one place that lists the chain, the order to run it in and the checks
+to make by hand. I may decline it in the interview, but you must propose it.
+
+It is a `hitl` issue in the `Infrastructure Extensions` project, titled `Coordination: <subject>`,
+and it is related to every issue it lists. Its first line is:
+
+```
+**Prompt to use:** `coordinate-watch`
+```
+
+Agree its model label with me during the interview, as for the others. Recommend `claude-opus-5`.
+Its description has these sections, in this order:
+
+- `Summary`: what the plan tests and what each issue contributes, in a few lines.
+- `Issues`: a table with the columns order, issue, kind (`afk` or `hitl`), model, run with and
+  blocked by. The `run with` cell is the exact `antops submit <job type> <issue>` command for an
+  `afk` issue, with the job type its project calls for (`testnet-run`, `maintenance-run` or
+  `repo-change`), and `hitl-task` for a `hitl` one. Give issues that can run at the same time the
+  same order number. A follow-up planning issue is not in the table: name it in one line under
+  the table as not part of this coordination.
+- `Order`: what must happen in what order and why, and anything one issue writes into another,
+  such as a commit SHA or a version number. Say where a job ends in `In Review` so that a person
+  releases the next step.
+- `Checks to make by hand`: a checklist, each item saying which issue it follows and what to look
+  at.
+- `Done means`: when the coordination can be closed.
+
+The coordination issue lists the issues that carry out the plan. It does not list this planning
+issue, a follow-up planning issue, or a change to a prompt that sits outside the run.
+
+If the session leaves a later piece of planning, such as a second run on other platforms, raise it
+as its own issue in the `Planning` project. It is `hitl`, and its first line is `**Prompt to use:**`
+followed by the planning prompt that suits it, by its frontmatter `name`.
 
 When the issues have been created, add a comment to `LINEAR_ISSUE_NUMBER` with a human-readable
 summary of the session. A later session builds the run's web artifact from this comment, so give
 it exactly these four headings:
 
-- `Issues`: each issue we created, with a link, its role (`run`, `reference run`, `comparison` or
-  `tool change`) and any blocking relationships between them.
+- `Issues`: each issue we created, with a link, its role and any blocking relationships between
+  them. The role is one of `run`, `reference run`, `comparison`, `tool change`, `maintenance run`,
+  `coordination` or `follow-up planning`. Say whether a maintenance run comes before or after the
+  `run`. Use these words exactly and do not invent others.
 - `Changes being evaluated`: the overview of the changes that you printed before the interview, in
   simple prose, corrected for anything we learned since, with a link to each PR.
 - `Decisions`: the decisions we made in this session.
