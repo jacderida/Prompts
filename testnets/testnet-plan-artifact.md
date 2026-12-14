@@ -47,6 +47,9 @@ to read. The artifact explains the same run to a person. It adds nothing the iss
   not know the changes.
 - Leave out commands, manifest YAML and queries. They stay in the issue.
 - Size the artifact to the run. A smoke test gives a short page.
+- Let text use the full width of the page's content column. Do not cap paragraphs, lists, captions
+  or other text at a reading measure such as `max-width: 70ch`. The page's content column may have
+  a maximum width; the text inside it should not have a narrower one.
 
 ## Format
 
