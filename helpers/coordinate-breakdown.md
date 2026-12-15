@@ -2,7 +2,7 @@
 name: coordinate-breakdown
 description: Carry out a planning coordination issue from Linear, the `Planning coordination: ...`
 issue produced by `open-subject-breakdown-from-linear-issue-grill`. Tracks the planning, research
-and human-task issues that a breakdown produced, reads what each finished one produced, checks the
+and human-task issues listed on that issue, reads what each finished one produced, checks the
 results against the shared decisions and against each other, keeps the briefs of unstarted issues
 current, and tells the user what to start next. Can be run repeatedly until the subject reaches the
 point where implementation can be planned. For a `Coordination: ...` issue that tracks
@@ -40,7 +40,7 @@ The issues you are tracking are of several kinds, and each kind finishes differe
 
 - **Planning issues** are `hitl` and live in the `Planning` project. Each names the planning prompt
   it should be run with. A finished one has a summary comment, usually a link to a design or
-  breakdown document, and the new issues it created. It is set to `Done` by its own session.
+  breakdown document, and often new issues of its own. It is set to `Done` by its own session.
 - **Collation issues** are planning issues that bring the results of several parts together. They
   are blocked by the parts they draw on.
 - **Research issues** are `afk` with a model label, or `hitl`. A finished one has written findings
@@ -49,14 +49,20 @@ The issues you are tracking are of several kinds, and each kind finishes differe
   have accepted it, which for a merge request means it is merged.
 - **Human tasks** are `hitl` issues for something only I can do. A finished one records its result
   in a comment headed `## Outcome`.
-- **Coordination issues of their own.** A planning session that produces implementation issues also
-  produces a `Coordination: ...` issue for them. That work is tracked by its own `coordinate-plan`
-  session. Track that issue's status and note what it delivers, but do not track its implementation
-  issues or review their pull requests here. A part that was itself broken down again has its own
-  `Planning coordination: ...` issue, and the same applies.
-
 An issue that could not be finished shows it in one or more of these ways: the `Blocked` status, a
 comment headed `## Blocked`, or a results comment that says the job was abandoned and why.
+
+### What is in scope
+
+You track only the issues named in the coordination issue's table, plus any I explicitly add to it.
+Do not look for other issues: do not list recently changed issues in a team, and do not collect the
+issues a finished session created, whether from its summary comment, its relations or its document.
+
+A planning session often creates issues of its own, usually with a `Coordination: ...` issue that a
+`coordinate-plan` session carries. A part that was broken down again has its own
+`Planning coordination: ...` issue. That work is coordinated there, not here. Do not add those issues
+to the table, the order or the status report, and do not name them in the coordination issue. Where
+you need to mention one, such as in a blocking relation that cannot be set yet, describe it in words.
 
 ### Each time you are run
 
@@ -69,14 +75,11 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
    what they read and what they changed. That is how you know which results have already been
    checked.
 2. Read every issue in the table, with its comments, relations and attachments.
-3. Find the issues that are not in the table yet. A finished planning session names the issues it
-   created in its summary comment. Also look at the relations on the tracked issues. Anything a
-   tracked session created belongs to the subject.
-4. Put each issue into one of these states: done, awaiting my review, in progress, blocked, ready,
+3. Put each issue into one of these states: done, awaiting my review, in progress, blocked, ready,
    or waiting. An issue is ready when its status is `Todo`, every issue that blocks it is `Done`,
    and nothing is in flight for it. Count the blockers the description says could not be set yet: if
    one of those issues now exists and is not `Done`, the issue is waiting, whatever Linear says.
-5. If Linear disagrees with what you find, tell me and fix it once I agree. Examples are a merged
+4. If Linear disagrees with what you find, tell me and fix it once I agree. Examples are a merged
    merge request whose issue is not `Done`, a finished session whose issue was left `In Progress`,
    and a blocking relation that does not match the order in the coordination issue.
 
@@ -85,8 +88,7 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
 For every issue that has finished since the last run recorded in the comments, read what it actually
 produced, not only its summary:
 
-- For a planning issue: the summary comment, the document it links, and the descriptions of the
-  issues it created.
+- For a planning issue: the summary comment and the document it links.
 - For research: the results comment, the briefing, and the findings themselves. Fetch the repository
   and read the files. Do not judge research from a diff or from the comment alone.
 
@@ -138,13 +140,10 @@ Do not edit an issue that is in progress or done. If a result affects one, tell 
 
 ### New issues and relations
 
-These are bookkeeping. Do them without asking.
-
-- Add every issue a later session created to the table and to the order, with its kind and outcome.
-- Set the blocking relations it needs. Set the ones the description lists as not yet possible as
-  soon as the issues exist, and remove them from that list.
-- For a coordination issue that a session created, add a row that points to it and says which
-  prompt runs it.
+- Set the blocking relations the description lists as not yet possible once a tracked issue names
+  the issue on the other side, for example in a finished session's summary comment. Remove each one
+  from that list once it is set. This is bookkeeping, so do it without asking. It does not bring the
+  other issue into scope.
 - If a result shows that a part is missing, or that something needs investigating before a later
   session can decide it, do not work it out here. Say so, and suggest a planning or research issue.
   Once I agree, create it in the right project with the right labels, written to stand on its own,
@@ -161,7 +160,7 @@ the route. Leave anything still waiting on me until I answer. Then add a comment
 `## Coordination run <date>` that lists:
 
 - Which results you read on this run.
-- What you changed: issues added, briefs edited, relations set, decisions added.
+- What you changed: briefs edited, relations set, decisions added, and any issue I agreed to add.
 - What is still open with me.
 
 If settled changes make the breakdown document misleading, update it and say so in one line. Ask
@@ -173,7 +172,8 @@ Give me a short status report on every run. I read it every time, so keep it to 
 on. Do not restate decisions, background or reasoning I already have, and leave out any section that
 has nothing in it.
 
-1. **Table.** One row per issue: identifier, title, state, and a link to the result if there is one.
+1. **Table.** One row per issue in the coordination issue's table, and no others: identifier, title,
+   state, and a link to the result if there is one.
 2. **Done this run.** One line per change you made.
 3. **Needs you.** Only the things that need a decision, a review or an action from me: contradictions,
    blocked or abandoned issues, and results to review. For a review, link the thing to read; for
@@ -198,7 +198,8 @@ When you think that point has been reached, check:
 - No contradiction is still open.
 - Whatever carries the work forward exists and stands on its own. If that is a planning issue for an
   implementation session, its brief holds the decisions it has to respect and links to the findings
-  it needs. If it is a `Coordination: ...` issue, it is linked from the table.
+  it needs. If it is a `Coordination: ...` issue, the summary comment of the session that made it
+  names it.
 - Anything the subject set aside as out of scope, or as a follow-up, is written down somewhere I
   will find it.
 

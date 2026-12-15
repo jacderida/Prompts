@@ -174,8 +174,8 @@ It should also tell the coordinating session what to do each time it is run: che
 the issues; read what each finished session or piece of research produced; check those results
 against the shared decisions and against each other, and raise any contradictions with me; update
 the briefs of planning issues that haven't started yet when a result changes what they should
-assume; and add any new issues that the later sessions create, including their own coordination
-issues.
+assume. It tracks only the issues listed on it, plus any I explicitly add. The issues that a later
+session creates, including its own coordination issue, are coordinated elsewhere and are not added.
 
 Where the results of several parts have to be brought together before anything concrete can be
 planned, create a planning issue for that collation session and have it blocked by the parts it
