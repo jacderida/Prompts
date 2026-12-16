@@ -46,6 +46,11 @@ planning session has finished. It reads the run issue and the planning session's
 and produces a human-readable web artifact of the planned run. It records the link in a comment on
 the planning issue, and does nothing if that comment is already there.
 
+`afk-task` is not named by any issue either. Run it on an `afk` issue for a repository that antops
+does not support yet, to start by hand work that antops would otherwise run. The issue is still
+written to be carried out unattended; the prompt only tells the agent to read it, set it to
+`In Progress` and do the work.
+
 The prompt is named by the `name` in its frontmatter. Every prompt that creates one of these issues
 tells the agent to write the line.
 
