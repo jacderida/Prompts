@@ -120,7 +120,7 @@ The coordination issue is the one place that lists the chain, the order to run i
 to make by hand. I may decline it in the interview, but you must propose it.
 
 It is a `hitl` issue in the `Infrastructure Extensions` project, titled `Coordination: <subject>`,
-and it is related to every issue it lists. Its first line is:
+labelled `coordination` as well as `hitl`, and related to every issue it lists. Its first line is:
 
 ```
 **Prompt to use:** `coordinate-watch`

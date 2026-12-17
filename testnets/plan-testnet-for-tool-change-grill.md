@@ -99,8 +99,8 @@ run goes in the `Maintenance Runs` project, is `afk`, and carries the hard ceili
 sections that `production-maintenance-issue-grill` describes. Agree its model label with me.
 
 Whenever the plan produces more than one issue, also propose a coordination issue: a `hitl` issue in
-the `Infrastructure Extensions` project, titled `Coordination: <subject>`, related to every issue it
-lists, whose first line is:
+the `Infrastructure Extensions` project, titled `Coordination: <subject>`, labelled `coordination` as
+well as `hitl`, related to every issue it lists, whose first line is:
 
 ```
 **Prompt to use:** `coordinate-watch`
