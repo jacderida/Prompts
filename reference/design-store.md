@@ -115,8 +115,8 @@ line there.
 4. Read the file at that path in the clone. Do not fetch it from the GitLab or GitHub website or
    API, because your token may not be allowed to read it.
 
-If the clone or the file is not there, tell the operator. If you skipped the pull, say that the clone
-may be out of date.
+If the repository URL is not in the table, or the clone or the file is not there, tell the operator.
+If you skipped the pull or it failed, read the local copy and say that it may be out of date.
 
 Older issues link a `claude.ai` artifact instead. Those stay where they are. If you cannot open one,
 tell the operator and carry on from the summary comment, which records the decisions.
