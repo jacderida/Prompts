@@ -33,6 +33,7 @@ with. claunch reads it to suggest that prompt:
 | `hitl` issue that is not a planning issue | `hitl-task` |
 | `Coordination: ...` issue | `coordinate-plan`; `coordinate-watch` can also be run on it (below) |
 | `Planning coordination: ...` issue | `coordinate-breakdown` |
+| `Design review: ...` issue | `design-review`; `design-review-response` is run on it too (below) |
 | Testnet issue from `investigation-findings-grill` | `plan-testnet-grill` |
 | `afk` issue | None, because antops runs them |
 
@@ -51,8 +52,48 @@ does not support yet, to start by hand work that antops would otherwise run. The
 written to be carried out unattended; the prompt only tells the agent to read it, set it to
 `In Progress` and do the work.
 
+`design-review-response` is not named by any issue. It is the author's side of a design review, and
+is run on the same `Design review: ...` issue as `design-review`. See "Design reviews" below.
+
 The prompt is named by the `name` in its frontmatter. Every prompt that creates one of these issues
 tells the agent to write the line.
+
+## Design reviews
+
+A design review is optional. Two sessions are open side by side on one `Design review: ...` issue and
+exchange rounds as comments on it. You tell each one when the other has posted.
+
+| Session | Prompt | How to start it |
+| -- | -- | -- |
+| Reviewer | `design-review` | A fresh session, with a model from a different vendor than the one that planned the design |
+| Author | `design-review-response` | `claunch` on the review issue, or paste the prompt into the planning session that produced the design |
+
+When you paste the author prompt, put the review issue's number in its `LINEAR_ISSUE_NUMBER` line. If
+you leave the line as it is, the session looks for the review issue it created and asks you to
+confirm it.
+
+The reviewer judges against `reference/design-review-rubric.md`, which is maintained by hand. Each
+finding names the criterion it came from, so you can see which criteria earn their place.
+
+### Starting a Codex reviewer by hand
+
+`claunch` cannot start Codex yet. Run this in bash or fish, with the review issue in place of
+`INFRA-1234` and the repository the design is about in place of `<dir>`. If there is no repository,
+any directory will do.
+
+```
+codex --no-daemon -C <dir> -s read-only -a on-request --search -- "$(sed 's/^LINEAR_ISSUE_NUMBER=.*/LINEAR_ISSUE_NUMBER=INFRA-1234/' ~/projects/Prompts/helpers/design-review.md)"
+```
+
+- `LINEAR_API_KEY` must be set in the shell to the key of the workspace the issue is in. Codex reads
+  it from there, because `~/.codex/config.toml` names it as the token for the `linear` server.
+- `--no-daemon` is what makes Codex use that key. Without it, the session may run in a shared
+  background server that holds the other workspace's key, or none.
+- `-s read-only` lets the session read the whole disk and write nothing. Its shell commands have no
+  network, but Linear and web search still work. `--search` makes web search live.
+- Add `-m <model>` to use a model other than the default in `~/.codex/config.toml`.
+- Codex asks you to approve each comment it posts. In a git repository it has not seen before, it
+  first asks whether you trust the directory.
 
 ## Issue templates
 
@@ -78,7 +119,7 @@ not a particular team, works unchanged in either workspace.
 | `autonomi/` | Work only. These prompts are about the Autonomi network. |
 | `testnets/` | Work only. These prompts plan Autonomi testnets. |
 | `templates/` | Either. Not prompts: issue templates. |
-| `reference/` | Either. Not prompts: files that prompts tell a session to read, such as the rules for the design store and the template its documents start from. |
+| `reference/` | Either. Not prompts: files that prompts tell a session to read, such as the rules for the design store, the template its documents start from and the design review rubric. |
 | `scripts/` | Either. Not prompts: scripts that prompts run, such as the watcher behind `coordinate-watch`. |
 
 Work-only prompts are not made workspace-aware; use them only in work sessions.
