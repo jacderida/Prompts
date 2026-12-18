@@ -78,6 +78,7 @@ not a particular team, works unchanged in either workspace.
 | `autonomi/` | Work only. These prompts are about the Autonomi network. |
 | `testnets/` | Work only. These prompts plan Autonomi testnets. |
 | `templates/` | Either. Not prompts: issue templates. |
+| `reference/` | Either. Not prompts: files that prompts tell a session to read, such as the rules for the design store and the template its documents start from. |
 | `scripts/` | Either. Not prompts: scripts that prompts run, such as the watcher behind `coordinate-watch`. |
 
 Work-only prompts are not made workspace-aware; use them only in work sessions.

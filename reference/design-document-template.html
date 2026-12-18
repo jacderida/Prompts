@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!--
+  Base for every document in a design store. The rules are in design-store.md, beside this file.
+
+  To use it: copy it, replace everything inside <div class="page"> with the document's own content,
+  and set <title>. Keep the <head> as it is, so that all documents look alike. Add a style only when
+  no existing part will do. Delete this comment and the other guidance comments from the copy.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design document template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One wide column. Diagrams and tables carry the content, and short text introduces each. */
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #17212b;
+  --muted: #55636f;
+  --line: #d3dae1;
+  --accent: #0b6b7a;  --accent-soft: #e0f0f2;
+  --ok: #1f7a4d;      --ok-soft: #e2f3ea;
+  --warn: #8a5800;    --warn-soft: #fbf0d9;
+  --plan: #4348a8;    --plan-soft: #e8e9fa;
+  --off: #5f6b77;     --off-soft: #e9edf0;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10161c;
+    --panel: #18212a;
+    --ink: #e6edf3;
+    --muted: #9aa8b5;
+    --line: #2e3b47;
+    --accent: #5fc4d3;  --accent-soft: #12343a;
+    --ok: #6fd09d;      --ok-soft: #143524;
+    --warn: #e9b65a;    --warn-soft: #3a2c0e;
+    --plan: #a9adf7;    --plan-soft: #23254f;
+    --off: #9aa8b5;     --off-soft: #222c36;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+
+/* Page and text */
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-direction: column; gap: 44px; }
+.page > *, section > *, .sub > * { min-width: 0; }
+header.top { display: flex; flex-direction: column; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 22px; }
+.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 38px; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 17px; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+section { display: flex; flex-direction: column; gap: 18px; }
+.sub { display: flex; flex-direction: column; gap: 12px; }
+.lede { font-size: 18px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.list, .card ul, .card ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.list li, .card li { font-size: 15px; }
+
+/* Code */
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--off-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.5; }
+pre code { font-size: inherit; background: none; padding: 0; border-radius: 0; overflow-wrap: normal; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+tr:last-child > * { border-bottom: 0; }
+thead tr:last-child > * { border-bottom: 1px solid var(--line); }
+td.id, td.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.kv th { width: 24%; font-size: 14.5px; letter-spacing: 0; text-transform: none; }
+
+/* Pills, callouts and cards */
+.pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; background: var(--off-soft); color: var(--off); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.plan { background: var(--plan-soft); color: var(--plan); }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 15px; }
+.note.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.card { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Diagrams. The SVG parts take their colours from the page, so both themes work. */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.fig { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; }
+.fig svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--font-body); color: var(--muted); }
+figcaption { font-size: 14px; color: var(--muted); }
+.band { fill: var(--bg); stroke: var(--line); }
+.bx { fill: var(--panel); stroke: var(--muted); stroke-width: 1.2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.bx-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.2; }
+.bx-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.2; }
+.bx-plan { fill: var(--plan-soft); stroke: var(--plan); stroke-width: 1.2; }
+.bx-off { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.ln { stroke: currentColor; stroke-width: 1.4; fill: none; }
+.ln-warn { stroke: var(--warn); stroke-width: 2; fill: none; }
+.st { fill: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.t { fill: var(--ink); font-size: 12.5px; }
+.tb { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.tm { fill: var(--muted); font-size: 12px; }
+.tid { fill: var(--muted); font-size: 11.5px; font-family: var(--font-mono); }
+
+@media (max-width: 520px) { h1 { font-size: 30px; } .page { padding: 28px 16px 60px; } }
+@media print { .page { max-width: none; padding: 0; } .fig svg { min-width: 0; } .fig, .card, tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- The kicker names the issue, the kind of document and its date. The lede says what the document
+     is for in two or three sentences. The nav links every section. -->
+<header class="top">
+  <div class="kicker">INFRA-1010 · document template · 18 December 2026</div>
+  <h1>Design document template</h1>
+  <p class="lede">This page shows every part a design document can use. Each planning prompt says which sections its document has. This template decides how they look.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#diagrams">Diagrams</a>
+    <a href="#tables">Tables</a>
+    <a href="#text">Text and code</a>
+    <a href="#decisions">Decisions</a>
+  </nav>
+</header>
+
+<section id="diagrams">
+  <h2>Diagrams</h2>
+  <p>A section opens with a sentence or two, and then a diagram or a table carries the detail.</p>
+
+  <!-- SVG text does not wrap. Split a long label into several <text> lines and leave room in the box.
+       Colour only through the classes above. Give each diagram's marker its own id, and describe the
+       diagram in aria-label. -->
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="A planning session copies the template, writes the document and commits it to the design store. The path is recorded in Linear, where a later session finds it.">
+        <defs>
+          <marker id="arrow-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <rect class="band" x="10" y="10" width="980" height="120" rx="8"/>
+        <text class="st" x="28" y="36">Planning session</text>
+        <text class="tm" x="166" y="36">writes the document once the design is agreed</text>
+
+        <rect class="bx" x="28" y="56" width="260" height="56" rx="6"/>
+        <text class="tb" x="42" y="79">Copy the template</text>
+        <text class="tm" x="42" y="98">the style comes with it</text>
+
+        <rect class="bx" x="370" y="56" width="260" height="56" rx="6"/>
+        <text class="tb" x="384" y="79">Write the document</text>
+        <text class="tm" x="384" y="98">sections come from the prompt</text>
+
+        <rect class="bx-acc" x="712" y="56" width="260" height="56" rx="6"/>
+        <text class="tb" x="726" y="79">Commit it to the design store</text>
+        <text class="tid" x="726" y="98">INFRA-1010/</text>
+
+        <rect class="bx-plan" x="712" y="178" width="260" height="56" rx="6"/>
+        <text class="tb" x="726" y="201">Linear summary comment</text>
+        <text class="tm" x="726" y="220">path and repository URL</text>
+
+        <rect class="bx-off" x="370" y="178" width="260" height="56" rx="6"/>
+        <text class="tb" x="384" y="201">Later session</text>
+        <text class="tm" x="384" y="220">finds and reads the file</text>
+
+        <line class="ln" x1="288" y1="84" x2="368" y2="84" marker-end="url(#arrow-flow)"/>
+        <line class="ln" x1="630" y1="84" x2="710" y2="84" marker-end="url(#arrow-flow)"/>
+        <line class="ln" x1="842" y1="112" x2="842" y2="176" marker-end="url(#arrow-flow)"/>
+        <text class="tm" x="854" y="152">record the path</text>
+        <line class="ln" x1="712" y1="206" x2="632" y2="206" marker-end="url(#arrow-flow)"/>
+      </svg>
+    </div>
+    <figcaption>A flow. Teal marks the step that matters most, and violet a separate system. The dashed box is something that happens later.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 1000 170" role="img" aria-label="A timeline with three phases. Prepare runs from T0 to T0 plus 1 hour, measure from 1 to 3 hours, and tear down from 3 to 3.5 hours. The hard ceiling is at 4 hours.">
+        <text class="tb" x="20" y="37">Prepare</text>
+        <text class="tb" x="20" y="73">Measure</text>
+        <text class="tb" x="20" y="109">Tear down</text>
+        <line class="ln" x1="140" y1="132" x2="980" y2="132"/>
+        <rect class="bx" x="140" y="20" width="200" height="26" rx="4"/>
+        <rect class="bx-acc" x="340" y="56" width="400" height="26" rx="4"/>
+        <rect class="bx" x="740" y="92" width="100" height="26" rx="4"/>
+        <line class="ln-warn" x1="940" y1="14" x2="940" y2="138"/>
+        <text class="tm" x="930" y="32" text-anchor="end">hard ceiling</text>
+        <text class="tid" x="140" y="154" text-anchor="middle">T0</text>
+        <text class="tid" x="340" y="154" text-anchor="middle">T0+1h</text>
+        <text class="tid" x="540" y="154" text-anchor="middle">T0+2h</text>
+        <text class="tid" x="740" y="154" text-anchor="middle">T0+3h</text>
+        <text class="tid" x="940" y="154" text-anchor="middle">T0+4h</text>
+      </svg>
+    </div>
+    <figcaption>A timeline, for a testnet or a maintenance run. Teal is the measurement window.</figcaption>
+  </figure>
+</section>
+
+<section id="tables">
+  <h2>Tables</h2>
+  <p>Tables sit in a panel that scrolls sideways on a narrow screen. Issue identifiers and numbers are set in the monospaced font.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Issue</th><th>What it covers</th><th>Kind</th><th>Blocked by</th></tr></thead>
+      <tbody>
+        <tr><td class="id"><a href="https://linear.app/autonominetwork/issue/INFRA-1008">INFRA-1008</a></td><td>Create the design store repositories</td><td><span class="pill ok">hitl</span></td><td>None</td></tr>
+        <tr><td class="id"><a href="https://linear.app/autonominetwork/issue/INFRA-1007">INFRA-1007</a></td><td>Research a design review rubric</td><td><span class="pill warn">afk research</span></td><td>None</td></tr>
+        <tr><td class="id"><a href="https://linear.app/autonominetwork/issue/INFRA-1011">INFRA-1011</a></td><td>Plan multi-harness support in <code>claunch</code></td><td><span class="pill plan">planning</span></td><td class="id">INFRA-1006</td></tr>
+        <tr><td>None</td><td>Unattended design review</td><td><span class="pill">Out of scope</span></td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub">
+    <h3>Facts about one thing</h3>
+    <p>When each row is a name and its value, use this form. It has no header row.</p>
+    <div class="tablewrap">
+      <table class="kv">
+        <tbody>
+          <tr><th scope="row">Template</th><td><code>reference/design-document-template.html</code></td></tr>
+          <tr><th scope="row">Rules</th><td><code>reference/design-store.md</code></td></tr>
+          <tr><th scope="row">Themes</th><td>Light and dark, following the reader's system setting</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="text">
+  <h2>Text and code</h2>
+  <p>Text uses the full width of the column. Names of commands, files and settings are set as <code>inline code</code>.</p>
+
+  <div class="sub">
+    <h3>A subsection</h3>
+    <p>A subsection groups a heading with the text, table or code that belongs to it.</p>
+    <pre><code>cd ~/designs/"$LINEAR_WORKSPACE"
+git pull --ff-only
+git log --oneline -- INFRA-1010/</code></pre>
+  </div>
+
+  <div class="note">A callout holds one thing the reader should not miss. Use it sparingly.</div>
+  <div class="note warn">The amber callout is for a risk, or for a step that cannot be undone.</div>
+</section>
+
+<section id="decisions">
+  <h2>Decisions</h2>
+  <p>Cards group short lists side by side. A document with only a few decisions can use a single plain list.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>The document</h3>
+      <ul>
+        <li>One self-contained file, with its styles and diagrams inline.</li>
+        <li>No script is needed to read it.</li>
+        <li>Web fonts have fallbacks, so it reads well offline.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The store</h3>
+      <ul>
+        <li>One directory for each planning issue.</li>
+        <li>Documents are edited in place.</li>
+        <li>Git history records what changed.</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="list">
+    <li>A plain list looks like this.</li>
+    <li>It takes the full width of the column.</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
