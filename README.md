@@ -42,10 +42,10 @@ work runs, follows the plan's antops jobs and Linear, and reports progress and p
 being asked. It never reviews code, and it hands anything that needs more reading back to
 `coordinate-plan`.
 
-`testnet-plan-artifact` is not named by any issue. Run it on a testnet planning issue once its
+`testnet-plan-document` is not named by any issue. Run it on a testnet planning issue once its
 planning session has finished. It reads the run issue and the planning session's summary comment,
-and produces a human-readable web artifact of the planned run. It records the link in a comment on
-the planning issue, and does nothing if that comment is already there.
+and writes a human-readable document of the planned run to the design store. It records the document
+in a comment on the planning issue, and does nothing if that comment is already there.
 
 `afk-task` is not named by any issue either. Run it on an `afk` issue for a repository that antops
 does not support yet, to start by hand work that antops would otherwise run. The issue is still

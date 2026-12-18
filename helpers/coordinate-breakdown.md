@@ -34,13 +34,16 @@ Those sections were written for this subject, so where they differ from the gene
 prompt, follow them.
 
 The description links the original issue the breakdown was agreed in. That issue has a comment
-summarising the session, and a link to the breakdown document. Read both.
+summarising the session, which also says where the breakdown document is. Read both. To find and read
+this document, or one a tracked issue produced, follow "Reading a document" in
+`~/projects/Prompts/reference/design-store.md`, which also covers older issues that link a
+`claude.ai` artifact instead.
 
 The issues you are tracking are of several kinds, and each kind finishes differently:
 
 - **Planning issues** are `hitl` and live in the `Planning` project. Each names the planning prompt
-  it should be run with. A finished one has a summary comment, usually a link to a design or
-  breakdown document, and often new issues of its own. It is set to `Done` by its own session.
+  it should be run with. A finished one has a summary comment, which usually names a
+  design or breakdown document, and often new issues of its own. It is set to `Done` by its own session.
 - **Collation issues** are planning issues that bring the results of several parts together. They
   are blocked by the parts they draw on.
 - **Research issues** are `afk` with a model label, or `hitl`. A finished one has written findings
@@ -88,7 +91,7 @@ If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
 For every issue that has finished since the last run recorded in the comments, read what it actually
 produced, not only its summary:
 
-- For a planning issue: the summary comment and the document it links.
+- For a planning issue: the summary comment and the document it names.
 - For research: the results comment, the briefing, and the findings themselves. Fetch the repository
   and read the files. Do not judge research from a diff or from the comment alone.
 
@@ -163,8 +166,11 @@ the route. Leave anything still waiting on me until I answer. Then add a comment
 - What you changed: briefs edited, relations set, decisions added, and any issue I agreed to add.
 - What is still open with me.
 
-If settled changes make the breakdown document misleading, update it and say so in one line. Ask
-first only if the update needs a judgement from me.
+If settled changes make the breakdown document misleading, update it and say so in one line. Edit the
+file in the design store, then commit and push it, following "Changing a document later" in
+`design-store.md`. If the document is an older `claude.ai` artifact, do not move it to the store:
+update it where it is if you can, and otherwise tell me what is out of date. Ask first only if the
+update needs a judgement from me.
 
 ### The status report
 

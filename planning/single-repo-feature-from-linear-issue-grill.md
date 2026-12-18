@@ -82,8 +82,12 @@ When we've reached a shared understanding, the implementation issues should be c
 `TARGET_PROJECT` in the `TARGET_TEAM` team and have the `afk` label applied, along with any
 blocking relationships between them. We should also apply the chosen model as a label. Then a brief
 comment should be added to the original planning issue with a human-readable summary of what we did
-and the decisions we made in this session. I would also like us to produce a human-readable web
-artifact of the agreed design, and the link for that should also be persisted in the comment.
+and the decisions we made in this session.
+
+I would also like us to produce a human-readable document of the agreed design. Before you write it,
+read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document, save it in
+the design store and record it in the comment.
+
 Finally, the original planning issue should be set to `Done`.
 
 If we end up with multiple output issues, I also want us to produce a coordinating issue in the same
@@ -103,7 +107,7 @@ exact form:
 
 The `afk` implementation issues do not get this line, because antops runs them.
 
-For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. This is a smaller feature, so the document should be sized to
 match: cover the agreed design for the solution without padding it out. The three final sections
 should be `Decisions`, `Delivery` and `Out of scope`. The `Decisions` section is just a short list

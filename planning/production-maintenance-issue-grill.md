@@ -86,11 +86,15 @@ Do not plan a rollback. If something goes wrong, the cause should be found and f
 either during the run or in a follow-up issue.
 
 When the maintenance run issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a
-link to it and a human-readable summary of the decisions we made in this session. I would also like
-us to produce a human-readable web artifact of the agreed maintenance run, and the link for that
-should also be persisted in the comment. Finally, set `LINEAR_ISSUE_NUMBER` to `Done`.
+link to it and a human-readable summary of the decisions we made in this session.
 
-For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+I would also like us to produce a human-readable document of the agreed maintenance run. Before you
+write it, read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document,
+save it in the design store and record it in the comment.
+
+Finally, set `LINEAR_ISSUE_NUMBER` to `Done`.
+
+For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. Size the document to match the run: cover what will be changed
 and on which systems, the order of the steps, how each is verified, and the hard ceiling, without
 padding it out. The three final sections should be `Decisions`, `Delivery` and `Out of scope`. The

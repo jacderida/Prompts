@@ -18,11 +18,14 @@ settled unless I reopen one.
 
 Read the issue, its comments and its relations. Its description or its related issues should lead
 you to two others. One is the planning issue the design was agreed in, which has a comment
-summarising the decisions and a link to the design artifact. The other, if the plan has one, is the
-coordination issue, titled `Coordination: ...`, which summarises the whole plan and lists the
-sibling issues. Read those for context. Also read the comments on each issue that blocks this one,
-because a finished issue records what later issues rely on in a comment headed `## Outcome`. We are
-only doing this issue.
+summarising the decisions and saying where the design document is. The other, if the plan has one,
+is the coordination issue, titled `Coordination: ...`, which summarises the whole plan and lists the
+sibling issues. Read those for context, and the design document too. To find and read the document,
+follow "Reading a document" in `~/projects/Prompts/reference/design-store.md`, which also covers
+older issues that link a `claude.ai` artifact instead.
+
+Also read the comments on each issue that blocks this one, because a finished issue records what
+later issues rely on in a comment headed `## Outcome`. We are only doing this issue.
 
 ### Before we start
 

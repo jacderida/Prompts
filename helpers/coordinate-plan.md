@@ -26,7 +26,9 @@ done means. Those sections were written for this plan, so where they differ from
 guidance in this prompt, follow them.
 
 The description should link the planning issue the design was agreed in. That issue has a comment
-summarising the decisions made, and a link to the design artifact. Read both.
+summarising the decisions made, which also says where the design document is. Read both. To find and
+read the document, follow "Reading a document" in `~/projects/Prompts/reference/design-store.md`,
+which also covers older issues that link a `claude.ai` artifact instead.
 
 Each issue in the list carries its own state in Linear:
 

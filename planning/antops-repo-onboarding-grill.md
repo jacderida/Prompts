@@ -143,5 +143,5 @@ left to invent:
 - A "Done when" list, with a check for each item in the README's onboarding list.
 
 When the issue has been created, add a brief comment to `LINEAR_ISSUE_NUMBER` with a link to it and
-a human-readable summary of what we found and decided. Do not make a design artifact: the issue is
+a human-readable summary of what we found and decided. Do not write a design document: the issue is
 the record. Finally, set `LINEAR_ISSUE_NUMBER` to `Done`.

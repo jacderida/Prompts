@@ -112,7 +112,7 @@ Agree its model label with me, recommending `claude-opus-5`. Its description has
 `Done means`. I may decline it, but you must propose it.
 
 When the issues have been created, add a comment to `LINEAR_ISSUE_NUMBER` with a human-readable
-summary of the session. A later session builds the run's web artifact from this comment, so give
+summary of the session. A later session builds the run's document from this comment, so give
 it exactly these four headings:
 
 - `Issues`: each issue we created, with a link, its role and any blocking relationships between
@@ -124,6 +124,6 @@ it exactly these four headings:
 - `Decisions`: the decisions we made in this session.
 - `Out of scope`: anything we considered and left out of this run.
 
-Then set `LINEAR_ISSUE_NUMBER` to `Done`. Do not produce a web artifact yourself. Finish by telling
-me to run the `testnet-plan-artifact` prompt on `LINEAR_ISSUE_NUMBER`, which produces it in its own
+Then set `LINEAR_ISSUE_NUMBER` to `Done`. Do not write that document yourself. Finish by telling me
+to run the `testnet-plan-document` prompt on `LINEAR_ISSUE_NUMBER`, which produces it in its own
 session.

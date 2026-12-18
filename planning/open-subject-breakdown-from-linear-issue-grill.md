@@ -186,12 +186,16 @@ issues wherever one needs the result of another.
 When we've reached a shared understanding, each new output issue should be created in the relevant
 project with the relevant labels and blocking relationships applied. Then a comment should be added
 to the original issue with a human-readable summary of what we did and the decisions we made in
-this session. I would also like us to produce a human-readable web artifact of the agreed
-breakdown, and the link for that should also be persisted in the comment and in the coordination
-issue. Finally, the original issue should be set to `Done`, since the coordination issue carries
-the subject forward from there.
+this session.
 
-For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+I would also like us to produce a human-readable document of the agreed breakdown. Before you write
+it, read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document, save it
+in the design store and record it in the comment and in the coordination issue.
+
+Finally, the original issue should be set to `Done`, since the coordination issue carries the
+subject forward from there.
+
+For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. It should open with a map of the subject: a diagram of the parts
 and how they relate, and a table giving the outcome for each part and the issue it became. It
 should also record what the survey found, so the document works as a reference on the subject and

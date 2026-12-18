@@ -120,10 +120,12 @@ first round.
 
 When the user confirms we have reached a shared understanding, produce the following.
 
-**The architecture record.** A human-readable web page that states the application definition and
-the decision for every dimension, with the reasons. Prefer diagrams and tables over prose, with light
-text to describe them. Include a diagram of the components and how they talk to each other. The
-final three sections are:
+**The architecture record.** A human-readable document that states the application definition and
+the decision for every dimension, with the reasons. Before you write it, read
+`~/projects/Prompts/reference/design-store.md`, and follow it to build the document, save it in the
+design store and record it in the comment that closes the planning issue. Prefer diagrams and
+tables over prose, with light text to describe them. Include a diagram of the components and how
+they talk to each other. The final three sections are:
 
 - `Decisions`: a short list of every decision made, for quick reference.
 - `Delivery`: the issues produced and their blocking relations.
@@ -141,7 +143,8 @@ starts with `` **Prompt to use:** `single-repo-large-plan-from-linear-issue-gril
 on its own:
 
 - the background and the application definition;
-- every decision from the record that the implementation has to respect, with a link to the record;
+- every decision from the record that the implementation has to respect, with the record's
+  `**Document:**` line;
 - each provisional decision, with what would confirm it;
 - the inputs to read;
 - what that session should produce.
@@ -167,7 +170,7 @@ for the format and writing rules. Once the user agrees, open a merge request wit
 **Close the planning issue.** Add a short comment to `LINEAR_ISSUE_NUMBER`:
 
 - a human-readable summary of the decisions;
-- a link to the architecture record;
+- the architecture record's `**Document:**` line;
 - the issues created;
 - any merge requests opened.
 

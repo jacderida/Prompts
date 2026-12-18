@@ -89,9 +89,13 @@ When we've reached a shared understanding, each new output issue should be creat
 `TARGET_PROJECT` in the `TARGET_TEAM` (unless it's an exception as noted above), with the relevant
 labels and blocking relationships applied. Then a brief comment should be added to the original
 planning issue with a human-readable summary of what we done and the decisions we made in this
-session. I would also like us to produce a human-readable web artifact of the agreed design, and the
-link for that should also be persisted in the comment. Finally, the original planning issue should
-be set to `Done`.
+session.
+
+I would also like us to produce a human-readable document of the agreed design. Before you write it,
+read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document, save it in
+the design store and record it in the comment.
+
+Finally, the original planning issue should be set to `Done`.
 
 If we end up with multiple output issues, I also want us to produce a coordinating issue in the same
 `TARGET_PROJECT`. This issue should be a fairly brief `hitl` issue summarising the implementation
@@ -114,7 +118,7 @@ A planning issue names the planning prompt in `~/projects/Prompts` that suits it
 `coordinate-plan`. `afk` issues, including maintenance runs, do not get the line, because antops
 runs them.
 
-For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. The three final sections should be `Decisions`, `Delivery` and
 `Out of scope`. The `Decisions` section is just a short list of all the decisions made, just to have
 those documented for quick reference. The `Delivery` section should list all the output issues and

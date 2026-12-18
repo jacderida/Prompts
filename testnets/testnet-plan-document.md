@@ -1,27 +1,29 @@
 ---
-name: testnet-plan-artifact
-description: Produce the human-readable web artifact for a planned testnet run. Run it on the
-planning issue once the testnet planning session has finished. It reads the issues from Linear and
-lays them out in a fixed format. This is reading and layout, not planning, so a modest model is
-enough.
+name: testnet-plan-document
+description: Write the human-readable document for a planned testnet run, in the design store. Run
+it on the planning issue once the testnet planning session has finished. It reads the issues from
+Linear and lays them out in a fixed format. This is reading and layout, not planning, so a modest
+model is enough.
 ---
 
 LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
 
 Linear issue `LINEAR_ISSUE_NUMBER` is the planning issue for a testnet run. Its planning session
-has finished and left a summary comment on it. I want a human-readable web artifact that explains
+has finished and left a summary comment on it. I want a human-readable document that explains
 the planned run.
 
 The run issue is written for the agent that carries out the run, which makes it hard for a person
-to read. The artifact explains the same run to a person. It adds nothing the issues do not say.
+to read. The document explains the same run to a person. It adds nothing the issues do not say.
 
 ## Start
 
 1. Read `LINEAR_ISSUE_NUMBER` with its comments.
-2. Look for a comment whose first line starts with `**Testnet plan artifact:**`. If there is one,
-   the artifact has already been produced: give me its link and stop. Carry on only if I then ask
-   you to regenerate it, and in that case republish to the same artifact so its link does not
-   change.
+2. Look in the comments for a `**Document:**` line whose file name contains `testnet-plan`. If there
+   is one, the document has already been produced: give me the line and stop. Carry on only if I
+   then ask you to regenerate it, and in that case change the same file so its path does not change.
+   An older issue may instead have a comment that starts with `**Testnet plan artifact:**` and links
+   a `claude.ai` artifact. Give me that link and stop. If I ask you to regenerate that one, leave the
+   artifact alone and write a new document.
 3. Find the planning session's summary comment. It has the headings `Issues`,
    `Changes being evaluated`, `Decisions` and `Out of scope`. If no comment lists a run issue,
    tell me the planning session has not finished, and stop.
@@ -36,14 +38,14 @@ to read. The artifact explains the same run to a person. It adds nothing the iss
 
 - Your only sources are the issues and comments you read in the steps above. Do not read pull
   requests, source code or the run specification template.
-- The run issue is authoritative. The first line under the artifact's title says so, links the run
-  issue, and gives the date the artifact was made.
+- The run issue is authoritative. The first line under the document's title says so, links the run
+  issue, and gives the date the document was made or last regenerated.
 - Do not guess and do not interview me. Where the issues do not say what a section needs, write
   "Not stated in the issue". Where the summary comment lacks a heading, write "Not recorded".
-- Never edit a run issue or a comparison issue, never comment on one, and never link or attach the
-  artifact on one. The agent that carries out the issue has no use for it.
+- Never edit a run issue or a comparison issue, never comment on one, and never name or attach the
+  document on one. The agent that carries out the issue has no use for it.
 - Do not change the status of any issue.
-- The artifact's title is `Testnet plan: <NAME> <run issue id>`, for example
+- The document's title is `Testnet plan: <NAME> <run issue id>`, for example
   `Testnet plan: DEV-02 INFRA-574`.
 - Every section below appears, in this order, under these headings. A section with nothing to say
   contains "None". `Comparison` is the only section that may be left out.
@@ -51,10 +53,7 @@ to read. The artifact explains the same run to a person. It adds nothing the iss
   two in simple language, without heavy use of parentheses. The reader knows the domain but may
   not know the changes.
 - Leave out commands, manifest YAML and queries. They stay in the issue.
-- Size the artifact to the run. A smoke test gives a short page.
-- Let text use the full width of the page's content column. Do not cap paragraphs, lists, captions
-  or other text at a reading measure such as `max-width: 70ch`. The page's content column may have
-  a maximum width; the text inside it should not have a narrower one.
+- Size the document to the run. A smoke test gives a short page.
 
 ## Format
 
@@ -142,8 +141,12 @@ From the summary comment's `Out of scope`.
 
 ## Finish
 
-1. Publish the artifact.
-2. Add a comment to `LINEAR_ISSUE_NUMBER` whose first line is `**Testnet plan artifact:**`
-   followed by the link. If you regenerated an existing artifact, add no new comment.
-3. Give me the link. Then list every place you wrote "Not stated in the issue", because each may
-   also be a gap for the agent that carries out the run.
+1. Read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document and save
+   it in the design store. The issue in its path is `LINEAR_ISSUE_NUMBER`, and its subject is
+   `testnet-plan-` followed by the deployment name in lower case, for example
+   `INFRA-570/INFRA-570-testnet-plan-dev-02.html`.
+2. Add a comment to `LINEAR_ISSUE_NUMBER` whose first line is the document's `**Document:**` line.
+   Use a comment of its own, and do not edit the planning session's summary comment. If you changed
+   an existing document, add no new comment.
+3. Give me the document's local path. Then list every place you wrote "Not stated in the issue",
+   because each may also be a gap for the agent that carries out the run.

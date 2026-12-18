@@ -94,12 +94,15 @@ planning.
 
 When we've reached a shared understanding, each new output issue should be created in the relevant
 project with the relevant labels applied, then a comment should be added to the original planning
-issue with a human-readable summary of what we done and the decisions we made in this session. I
-would also like us to produce a human-readable web artifact of the agreed design, and the link for
-that should also be persisted in the comment. Finally, the original planning issue should be set to
-`Done`.
+issue with a human-readable summary of what we done and the decisions we made in this session.
 
-For the artifact document, where appropriate, prefer diagrams and tables over prose, perhaps with
+I would also like us to produce a human-readable document of the agreed design. Before you write it,
+read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document, save it in
+the design store and record it in the comment.
+
+Finally, the original planning issue should be set to `Done`.
+
+For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. The three final sections should be `Decisions`, `Delivery` and
 `Out of scope`. The `Decisions` section is just a short list of all the decisions made, just to have
 those documented for quick reference. The `Delivery` section should list all the output issues and
