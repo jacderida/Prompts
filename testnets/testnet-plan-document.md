@@ -23,7 +23,8 @@ to read. The document explains the same run to a person. It adds nothing the iss
    then ask you to regenerate it, and in that case change the same file so its path does not change.
    An older issue may instead have a comment that starts with `**Testnet plan artifact:**` and links
    a `claude.ai` artifact. Give me that link and stop. If I ask you to regenerate that one, leave the
-   artifact alone and write a new document.
+   artifact alone and write a new document. If the document you are regenerating has a `Review`
+   section, which a design review added, keep that section as it is, before `Decisions`.
 3. Find the planning session's summary comment. It has the headings `Issues`,
    `Changes being evaluated`, `Decisions` and `Out of scope`. If no comment lists a run issue,
    tell me the planning session has not finished, and stop.
@@ -36,19 +37,22 @@ to read. The document explains the same run to a person. It adds nothing the iss
 
 ## Rules
 
-- Your only sources are the issues and comments you read in the steps above. Do not read pull
-  requests, source code or the run specification template.
+- Your only sources are the issues and comments you read in the steps above, and the `Review` section
+  of a document you are regenerating. Do not read pull requests, source code or the run
+  specification template.
 - The run issue is authoritative. The first line under the document's title says so, links the run
   issue, and gives the date the document was made or last regenerated.
 - Do not guess and do not interview me. Where the issues do not say what a section needs, write
   "Not stated in the issue". Where the summary comment lacks a heading, write "Not recorded".
 - Never edit a run issue or a comparison issue, never comment on one, and never name or attach the
-  document on one. The agent that carries out the issue has no use for it.
+  document on one. The agent that carries out the issue has no use for it. The one exception is the
+  blocking relation from a review issue, described in "Design review" below.
 - Do not change the status of any issue.
 - The document's title is `Testnet plan: <NAME> <run issue id>`, for example
   `Testnet plan: DEV-02 INFRA-574`.
 - Every section below appears, in this order, under these headings. A section with nothing to say
-  contains "None". `Comparison` is the only section that may be left out.
+  contains "None". `Comparison` is the only section that may be left out. A `Review` section kept
+  from an earlier version is the only one that may be added.
 - Prefer tables and diagrams to prose. Where a section asks for prose, write a short paragraph or
   two in simple language, without heavy use of parentheses. The reader knows the domain but may
   not know the changes.
@@ -150,3 +154,34 @@ From the summary comment's `Out of scope`.
    an existing document, add no new comment.
 3. Give me the document's local path. Then list every place you wrote "Not stated in the issue",
    because each may also be a gap for the agent that carries out the run.
+4. Offer a design review, as below.
+
+## Design review
+
+If a `Design review: ...` issue already exists for this plan, do not ask about a review or create
+another one. The comment with the `**Document:**` line names it, or a comment on
+`LINEAR_ISSUE_NUMBER` links it. If it is still open, make it block any issue in the summary comment
+that it does not block yet and that has not been started, and add that issue to the list in its
+description. Then stop.
+
+If the run issue has already been started, do not offer a review. Tell me that it is too late for
+one, and stop.
+
+Otherwise, ask me whether I want the design reviewed before the run starts. You can say in one line
+whether you think it is large or risky enough to merit a review. Do not create a review issue unless
+I say yes. If I say yes, create it:
+
+- Title it `Design review: <subject>`. The subject is a single headline-style statement with no
+  punctuation, and any detail goes in the description. Put the issue in the `Planning` project, on
+  the team of `LINEAR_ISSUE_NUMBER`, with the `hitl` label and no model label.
+- The first line of its description is `` **Prompt to use:** `design-review` ``. After that, give the
+  document's `**Document:**` line, a link to `LINEAR_ISSUE_NUMBER` and a list of the output issues.
+- The output issues are the issues the summary comment lists that have not been started, including
+  any coordination issue and any follow-up planning issues. Make the review issue block every one of
+  them.
+- Leave out an issue that has been started or finished, such as a tool change or a maintenance run
+  that comes before the run. Name those in the description, apart from the list, as already started
+  and not held by the review, and tell me which they are.
+
+Then add a line to the comment that holds the `**Document:**` line, naming the review issue and
+saying that the output issues wait on it.

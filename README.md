@@ -45,7 +45,8 @@ being asked. It never reviews code, and it hands anything that needs more readin
 `testnet-plan-document` is not named by any issue. Run it on a testnet planning issue once its
 planning session has finished. It reads the run issue and the planning session's summary comment,
 and writes a human-readable document of the planned run to the design store. It records the document
-in a comment on the planning issue, and does nothing if that comment is already there.
+in a comment on the planning issue, and does nothing if that comment is already there. It then offers
+a design review.
 
 `afk-task` is not named by any issue either. Run it on an `afk` issue for a repository that antops
 does not support yet, to start by hand work that antops would otherwise run. The issue is still
@@ -60,8 +61,14 @@ tells the agent to write the line.
 
 ## Design reviews
 
-A design review is optional. Two sessions are open side by side on one `Design review: ...` issue and
-exchange rounds as comments on it. You tell each one when the other has posted.
+A design review is optional. The planning prompts that produce a design ask whether you want one, and
+`testnet-plan-document` asks for a testnet plan. `open-subject-breakdown-from-linear-issue-grill`
+does not ask, because a breakdown is not a design. On a yes, the session creates a
+`Design review: ...` issue that blocks the output issues, so none of them starts until the review is
+closed.
+
+Two sessions are open side by side on the review issue and exchange rounds as comments on it. You
+tell each one when the other has posted.
 
 | Session | Prompt | How to start it |
 | -- | -- | -- |

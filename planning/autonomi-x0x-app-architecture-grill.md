@@ -167,6 +167,31 @@ or relate to it, rather than creating a duplicate. Create every issue on the tea
 `findings/stack-gaps.md` in `autonomi-private/app-builder-context`. Follow that repository's README
 for the format and writing rules. Once the user agrees, open a merge request with them.
 
+**A design review, only if I ask for one.** When I confirm that we have reached a shared
+understanding, also ask me whether I want the design reviewed before any of the work starts. You can
+say in one line whether you think it is large or risky enough to merit a review. Do not create a
+review issue unless I say yes.
+
+If I say yes, finish the session as this prompt describes, and also create a review issue. Create it
+once every output issue exists and the document has been pushed, and before you set
+`LINEAR_ISSUE_NUMBER` to `Done`:
+
+- Title it `Design review: <subject>`. The subject is a single headline-style statement with no
+  punctuation, and any detail goes in the description. Put the issue in the `Planning` project, on
+  the team of `LINEAR_ISSUE_NUMBER`, with the `hitl` label and no model label.
+- The first line of its description is `` **Prompt to use:** `design-review` ``. After that, give the
+  document's `**Document:**` line, a link to `LINEAR_ISSUE_NUMBER` and a list of every output issue.
+- Make it block every output issue, including the planning issue for the implementation.
+- List any merge requests you opened in its description too, and tell me not to merge them until the
+  review closes. A blocking relation cannot hold a merge request.
+
+In the comment that closes the planning issue, name the review issue and say that the output issues
+wait on it.
+
+If a comment on `LINEAR_ISSUE_NUMBER` says that a design review sent it back to planning, do not ask
+about a review or create another review issue. Keep the one the comment links, make it block any
+issue you add, and add that issue to the list in its description.
+
 **Close the planning issue.** Add a short comment to `LINEAR_ISSUE_NUMBER`:
 
 - a human-readable summary of the decisions;

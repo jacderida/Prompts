@@ -39,7 +39,10 @@ Each issue in the list carries its own state in Linear:
 - Its blocking relations, which give the order of the work.
 
 Issues in the `Planning` project are not part of the implementation and are not your concern. Leave
-them out of everything below.
+them out of everything below, with one exception. A `Design review: ...` issue is in that project,
+but it blocks the plan's issues until the review of the design is finished. While it is open, an
+issue it blocks is waiting, like any other blocked issue. It is not in the plan's list, and that is
+not a disagreement to fix. Name it in the status report as what the work is waiting for.
 
 The work on an issue normally ends in a pull request, or a merge request if the repository is on
 GitLab. I say pull request for both. Linear attaches the pull request to the issue, moves the issue
@@ -54,7 +57,9 @@ request that says what stopped it.
 This prompt may be run many times over the life of the plan, so work out the current state from
 Linear and the repository every time, and do not rely on anything remembered from an earlier run.
 
-If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
+If an open `Design review: ...` issue blocks `LINEAR_ISSUE_NUMBER`, tell me that the plan is waiting
+for the review, and leave the status of `LINEAR_ISSUE_NUMBER` alone. Otherwise, if
+`LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status now.
 
 1. Read the coordination issue and its comments. Then read every issue in its list, with its
    comments, relations and attachments.

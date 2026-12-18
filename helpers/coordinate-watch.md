@@ -27,6 +27,11 @@ that the description mentions as outside the work, is not part of it, and nor is
 constraints on it, and the checks to make by hand as work lands. Where it differs from the general
 guidance in this prompt, follow it.
 
+A `Design review: ...` issue is in the `Planning` project and is not part of the plan, but it blocks
+the plan's issues until the review of the design is finished. While it is open, an issue it blocks is
+waiting, like any other blocked issue. It is not in the plan's list, and that is not a problem to
+report. Record it as a blocker in the state file, and check its status at each heartbeat.
+
 Each issue carries its own state in Linear: the `afk` or `hitl` label, a model label, its status,
 and its blocking relations. An `afk` issue is carried out unattended by an antops job. Its pull
 request then goes through antops's review loop: `review` jobs review it, `address-review` jobs
@@ -47,7 +52,9 @@ request saying what stopped it.
 
 ### Starting
 
-1. If `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status.
+1. If an open `Design review: ...` issue blocks `LINEAR_ISSUE_NUMBER`, tell me that the plan is
+   waiting for the review, and leave the status of `LINEAR_ISSUE_NUMBER` alone until the review issue
+   is `Done`. Otherwise, if `LINEAR_ISSUE_NUMBER` is not `In Progress`, change its status.
 2. Read the coordination issue and its comments, once. Then read each issue in its list: status,
    labels, blocking relations and attachments. Read comments only on issues that are in progress, in
    review or blocked.

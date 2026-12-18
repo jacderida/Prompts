@@ -92,6 +92,28 @@ I would also like us to produce a human-readable document of the agreed maintena
 write it, read `~/projects/Prompts/reference/design-store.md`, and follow it to build the document,
 save it in the design store and record it in the comment.
 
+When I confirm that we have reached a shared understanding, also ask me whether I want the design
+reviewed before any of the work starts. You can say in one line whether you think it is large or
+risky enough to merit a review. Do not create a review issue unless I say yes.
+
+If I say yes, finish the session as this prompt describes, and also create a review issue. Create it
+once the maintenance run issue exists and the document has been pushed, and before you set
+`LINEAR_ISSUE_NUMBER` to `Done`:
+
+- Title it `Design review: <subject>`. The subject is a single headline-style statement with no
+  punctuation, and any detail goes in the description. Put the issue in the `Planning` project, on
+  the team of `LINEAR_ISSUE_NUMBER`, with the `hitl` label and no model label.
+- The first line of its description is `` **Prompt to use:** `design-review` ``. After that, give the
+  document's `**Document:**` line, a link to `LINEAR_ISSUE_NUMBER` and a link to the maintenance run
+  issue, as the output issue.
+- Make it block the maintenance run issue.
+
+In the summary comment, name the review issue and say that the maintenance run issue waits on it.
+
+If a comment on `LINEAR_ISSUE_NUMBER` says that a design review sent it back to planning, do not ask
+about a review or create another review issue. Keep the one the comment links, make it block any
+issue you add, and add that issue to the list in its description.
+
 Finally, set `LINEAR_ISSUE_NUMBER` to `Done`.
 
 For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
