@@ -78,16 +78,33 @@ that repository's issues without a `repo` label, and say in each that it waits o
 An implementation issue can go in whatever project suits the work, except `Testnet Runs`,
 `Maintenance Runs` and `Research`, which belong to the run types and to research.
 
-The first line of every planning or `hitl` issue we create must name the prompt that will be used to
-carry it out, in this exact form:
+If we end up with multiple output issues, I also want us to produce a coordinating issue. The output
+issues can span repositories and projects, so decide which project suits the plan as a whole and put
+the coordinating issue there. It should be a fairly brief `hitl` issue summarising the
+implementation and listing all the issues to take it to completion, with the repository and project
+of each, though it's important to say, planning issues should *not* be part of the coordinator
+issue, since they are to be considered separately and are not part of the implementation solution.
+The purpose of this issue is for a human to start another agent session to keep track of the work
+and check its progress against the plan. We can always use Opus 5 for the model for the coordinator.
+Title the issue "Coordination: <subject>", and label it `coordination` as well as `hitl`, so
+coordination issues can be found by label.
+
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
+The first line of every planning, `hitl` or coordination issue we create must name the prompt that
+will be used to carry it out, in this exact form:
 
 ```
 **Prompt to use:** `<prompt-name>`
 ```
 
 A planning issue names the planning prompt in `~/projects/Prompts` that suits it, by its frontmatter
-`name`, and a `hitl` implementation issue names `hitl-task`. `afk` issues, including maintenance
-runs, do not get the line, because antops runs them.
+`name`. A `hitl` implementation issue names `hitl-task`, and the coordination issue names
+`coordinate-plan`. `afk` issues, including maintenance runs, do not get the line, because antops
+runs them.
 
 If `LINEAR_ISSUE_NUMBER` is not `In Progress` you should change its status now as we begin the
 planning.

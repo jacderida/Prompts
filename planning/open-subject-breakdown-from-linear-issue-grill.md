@@ -178,6 +178,11 @@ the briefs of planning issues that haven't started yet when a result changes wha
 assume. It tracks only the issues listed on it, plus any I explicitly add. The issues that a later
 session creates, including its own coordination issue, are coordinated elsewhere and are not added.
 
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
 Where the results of several parts have to be brought together before anything concrete can be
 planned, create a planning issue for that collation session and have it blocked by the parts it
 draws on. There may be more than one of these. Apply blocking relationships between all the output

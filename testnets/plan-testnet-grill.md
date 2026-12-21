@@ -146,6 +146,11 @@ Its description has these sections, in this order:
 The coordination issue lists the issues that carry out the plan. It does not list this planning
 issue, a follow-up planning issue, or a change to a prompt that sits outside the run.
 
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
 If the session leaves a later piece of planning, such as a second run on other platforms, raise it
 as its own issue in the `Planning` project. It is `hitl`, and its first line is `**Prompt to use:**`
 followed by the planning prompt that suits it, by its frontmatter `name`.

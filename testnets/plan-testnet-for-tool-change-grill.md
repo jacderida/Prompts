@@ -111,6 +111,11 @@ Agree its model label with me, recommending `claude-opus-5`. Its description has
 `antops submit <job type> <issue>` command and blockers; `Order`; `Checks to make by hand`; and
 `Done means`. I may decline it, but you must propose it.
 
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
 When the issues have been created, add a comment to `LINEAR_ISSUE_NUMBER` with a human-readable
 summary of the session. A later session builds the run's document from this comment, so give
 it exactly these four headings:

@@ -128,6 +128,11 @@ exact form:
 
 The `afk` implementation issues do not get this line, because antops runs them.
 
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
 For the document, where appropriate, prefer diagrams and tables over prose, perhaps with
 some light text to describe them. This is a smaller feature, so the document should be sized to
 match: cover the agreed design for the solution without padding it out. The three final sections

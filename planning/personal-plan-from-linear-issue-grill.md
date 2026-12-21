@@ -136,6 +136,11 @@ checks how the plan is going. Title it "Coordination: <subject>", label it `coor
 `hitl`, and make its first line `` **Prompt to use:** `coordinate-plan` ``. Planning and research
 issues are not part of it.
 
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
 When we've reached a shared understanding, create the document and the issues. Then add a comment to
 `LINEAR_ISSUE_NUMBER`, headed `## Outcome`, with a human-readable summary of what we did, the
 decisions we made, and the `**Document:**` line. Later sessions rely on that comment.

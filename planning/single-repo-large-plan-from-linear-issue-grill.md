@@ -127,6 +127,11 @@ agent session to keep track of the work and check its progress against the plan.
 always use Opus 5 for the model for the coordinator. Title the issue "Coordination: <subject>", and
 label it `coordination` as well as `hitl`, so coordination issues can be found by label.
 
+Once the coordination issue exists, put it on my list for today. If the `workday` command is
+available, run `workday add <identifier> --source planning` with the coordination issue's identifier.
+If there is no `workday` command, skip this step without mentioning it. If the command fails, say so
+in your final summary and carry on; it must never stop the session.
+
 The first line of every planning, `hitl` or coordination issue we create must name the prompt that
 will be used to carry it out, in this exact form:
 
