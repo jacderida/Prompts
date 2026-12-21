@@ -29,6 +29,7 @@ with. claunch reads it to suggest that prompt:
 | Issue type | Prompt it names |
 | -- | -- |
 | Planning issue | The planning prompt that suits it |
+| Issue that holds a half-formed idea or a brain dump | `idea-brainstorm-from-linear-issue` |
 | Planning issue to onboard a repository to antops | `antops-repo-onboarding-grill` |
 | Planning issue for a written personal plan, such as routines or habits | `personal-plan-from-linear-issue-grill` |
 | `hitl` issue that is not a planning issue | `hitl-task` |
