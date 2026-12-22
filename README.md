@@ -55,6 +55,12 @@ does not support yet, to start by hand work that antops would otherwise run. The
 written to be carried out unattended; the prompt only tells the agent to read it, set it to
 `In Progress` and do the work.
 
+`hitl-tutorial-task` is not named by any issue. Run it on a `hitl` implementation issue in place of
+`hitl-task` when you want to understand the work and not only get it done. You carry out every step
+yourself. The agent tells you exactly what to do and what each step is for, checks it afterwards,
+and keeps Linear up to date. The issue still names `hitl-task`, so claunch will suggest that one:
+choose this prompt in its place.
+
 `design-review-response` is not named by any issue. It is the author's side of a design review, and
 is run on the same `Design review: ...` issue as `design-review`. See "Design reviews" below.
 
