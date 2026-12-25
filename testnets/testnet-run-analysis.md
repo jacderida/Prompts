@@ -62,8 +62,9 @@ it is not recorded. Do not guess.
 - Do not edit, comment on or change the status of any issue, and do not create one, until I ask
   you to in the discussion.
 - Do not read pull requests or source code for the account. The changes are described in the
-  planning issue's summary comment. In the discussion, read code only if I ask, or if a question
-  cannot be answered without it, and say first that you are going to.
+  planning issue's summary comment. In the discussion, read code only if I ask, if a question
+  cannot be answered without it, or to write a defect issue as described below. Say first that you
+  are going to.
 - Write for someone who knows the domain but did not watch the run and has not read the issue.
   Explain each failure by what it means, not only by its error text. Quote an error only when the
   exact words matter.
@@ -152,9 +153,7 @@ Then wait for me. In the discussion:
 - When I ask you to act, these are the usual actions. Confirm each before you take it.
   - **Post the account on the run issue** as a comment of its own, headed `Run analysis`. Never edit
     the runner's comment.
-  - **File a defect** for a tool fault, in the `Infrastructure Extensions` project, written to be
-    carried out unattended, with the `afk` label. Agree the model label with me. Relate it to the
-    run issue, and to the issue whose code it is about if the run issue names one.
+  - **File defects** for tool faults, as described in "Defect issues" below.
   - **Fix the specification and rerun.** Do not edit the run issue. Raise a planning issue in the
     `Planning` project, `hitl`, whose first line is `` **Prompt to use:** `plan-testnet-grill` ``.
     In its description, link this run issue and give the account's findings that the next plan
@@ -165,3 +164,78 @@ Then wait for me. In the discussion:
 - Where the run issue blocks other issues, remind me of them before I move it on, since they wait on
   this result.
 - At the end, if anything was created or changed, list it with links.
+
+## Defect issues
+
+When I ask you to file defects for faults in the deployment tool, raise one issue per defect. Each
+issue is carried out unattended by an agent, with nobody to ask. It must have no open questions:
+every fact it needs is gathered in this session, and every decision is settled with me here.
+
+### 1. Agree the list
+
+List the defects the account found in the tool, one line each, with the model label you recommend
+for each (see step 4). Say which ones you think are worth filing, and whether any should be merged
+into one issue or split into two. Wait for me to agree the list before you go further.
+
+### 2. Gather the facts
+
+For each agreed defect, find out yourself. Do not ask me for anything you can look up.
+
+- **The source.** `saorsa-deploy` is in `deploy/` in the `saorsa-testnet-registry` repository. Its
+  checkout is the `checkout` of `[repos.saorsa-testnet-registry]` in `~/.config/antops/config.toml`.
+  Read the code at the version the run used, with `git show <tag>:<path>` or `git grep <tag>`, and
+  at the tip of the default branch. Do not check out, pull, stash or commit in that checkout,
+  since it may hold my work. `git fetch` is allowed.
+- **Whether it is already fixed or filed.** Check the default branch, and search Linear for open
+  issues about the same fault. If one exists, tell me, and offer to relate it to the run issue in
+  place of filing a new one.
+- **The cause in the code.** The file and function where it goes wrong, and why. Confirm it against
+  the evidence from the run, so that the fault is shown and not inferred.
+- **The fix.** The change that would correct it, the files it touches, and the tests that would
+  prove it. Read the existing tests to see how the code is tested.
+- **The ways round it.** For example, a field the manifest could have set. Say whether the fix
+  should also make `config validate` or `plan` refuse what the run hit, so the next run fails
+  before it creates anything.
+
+Use sub-agents for this reading when there are several defects, so that this session keeps room
+for the discussion. Give each one the run's evidence for its defect and ask for the facts above.
+
+### 3. Settle the decisions
+
+Where there is more than one reasonable fix, or a choice of behaviour, that is my decision. Put
+the open decisions for all the defects to me in one numbered list, each with the options and your
+recommendation, and wait for my answers. Ask again if an answer opens a new question. Do not write
+any issue until no decision is open.
+
+### 4. Choose the model label
+
+Each issue gets one label from the `model` group. Recommend `claude-sonnet-5-5` for a simple fix:
+one place in the code, a clear change and a test. Recommend `claude-opus-5-5` for a fix that
+touches several parts of the tool, changes behaviour other commands rely on, involves Terraform or
+a provider's API in ways the code does not yet handle, or is hard to test. Give your reason in a
+line, and apply the label I agree.
+
+### 5. Write the issues
+
+Show me the issues you are about to create, each as a title and a few lines, and wait for me to
+confirm. Then create them:
+
+- In the `Infrastructure Extensions` project, on the team of `LINEAR_ISSUE_NUMBER`.
+- Labels: `afk`, the agreed model label, and the `repo` label for `saorsa-testnet-registry`. If no
+  such `repo` label exists, do not guess one: tell me, and create the issue without it.
+- Titled with the fix, not the symptom, in a single headline-style statement.
+- With these sections in the description:
+  - `Problem`: what went wrong in the run, with a link to `LINEAR_ISSUE_NUMBER` and the error as it
+    appeared.
+  - `Cause`: the file, function and reasoning, at the version the run used and on the default
+    branch.
+  - `Fix`: the change to make, as decided, specific enough that no choice is left.
+  - `Tests`: the tests to add or change, and what each proves.
+  - `Acceptance criteria`: a checklist that decides when the work is done.
+  - `Out of scope`: anything related that this issue must not change.
+- Related to `LINEAR_ISSUE_NUMBER`, and to the issue whose code the fault is in, if the run issue
+  names one. Where one defect must be fixed before another, add the blocking relationship.
+- If a planning issue for a rerun exists or is created in this session, make each defect issue
+  block it.
+
+Then list the issues with links, their model labels and their blocking relationships.
