@@ -50,6 +50,15 @@ and writes a human-readable document of the planned run to the design store. It 
 in a comment on the planning issue, and does nothing if that comment is already there. It then offers
 a design review.
 
+`testnet-run-analysis` is not named by any issue either. Run it on a testnet run issue once the
+runner has posted its results comment, whether the run passed, failed or was abandoned. It reads the
+issue, the comment, the planning issue and the run directory that `antops show` names, and gives a
+short account that leads with the cause of any failure, then the options that follow. A pass gets a
+shorter form: the verdict, the figures and any caveats. It changes nothing on
+its own. The session then stays open to discuss the run, and it posts the account, files defects or
+raises a new planning issue only when asked. Use it in place of going back to the planning session,
+which has usually used much of its context by then.
+
 `afk-task` is not named by any issue either. Run it on an `afk` issue for a repository that antops
 does not support yet, to start by hand work that antops would otherwise run. The issue is still
 written to be carried out unattended; the prompt only tells the agent to read it, set it to
@@ -132,7 +141,7 @@ not a particular team, works unchanged in either workspace.
 | `planning/` | Either. Issues are created on the team of the issue being planned, or on `TARGET_TEAM`. |
 | `helpers/` | Either. |
 | `autonomi/` | Work only. These prompts are about the Autonomi network. |
-| `testnets/` | Work only. These prompts plan Autonomi testnets. |
+| `testnets/` | Work only. These prompts plan Autonomi testnets and analyse their runs. |
 | `templates/` | Either. Not prompts: issue templates. |
 | `reference/` | Either. Not prompts: files that prompts tell a session to read, such as the rules for the design store, the template its documents start from and the design review rubric. |
 | `scripts/` | Either. Not prompts: scripts that prompts run, such as the watcher behind `coordinate-watch`. |
