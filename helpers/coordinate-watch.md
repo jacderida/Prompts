@@ -3,8 +3,8 @@ name: coordinate-watch
 description: Watch a coordination issue from Linear, the `Coordination: ...` issue that
 `coordinate-plan` carries out, and keep the user informed without being asked. Follows the plan's
 antops jobs as they change and checks Linear periodically, shows an updated progress table, and
-raises problems as they happen. Status only: it never reviews code. Meant to be kept open for the
-life of the plan.
+raises problems as they happen. Status only: it never reviews code and never diagnoses a failed
+testnet run. Meant to be kept open for the life of the plan.
 ---
 
 LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
@@ -46,9 +46,44 @@ request saying what stopped it.
 - Do not review code. The review loop does that for `afk` work, and the session that made it does
   it for `hitl` work. Do not read diffs, changed files or review comments in detail.
 - Do not read whole job logs. When a job fails, the last 50 lines of its log are enough to say why.
+  For a testnet run, a maintenance run or a comparison, do not read the log at all: see the next
+  section.
 - Do not re-read every issue on every event. Read only what the event concerns.
 - Do not merge, edit issue descriptions, change the plan or create issues. Those belong to
   `coordinate-plan`; see "Handing over" below.
+
+### Testnet runs, maintenance runs and comparisons
+
+Some plans run testnets as well as, or in place of, changing code. Their issues are run issues and
+comparison issues in the `Testnet Runs` project and maintenance runs in the `Maintenance Runs`
+project. These have no pull request and no review loop. The job posts a results comment that opens
+with a verdict, and leaves the issue in `In Review` for me to accept.
+
+For these issues, this section replaces what the rest of this prompt says about failures. Your job
+is to tell me that something finished and what its verdict was. Working out why is the job of
+another session, which reads the run with far more care than this one can afford.
+
+- A verdict is a result to report, not a problem to explain. `FAIL`, `WARN` or `ABANDONED` may be
+  what the plan expected of that run. The coordination issue may name such runs.
+- When one of these jobs finishes, read only the opening of its results comment: the verdict and
+  the warnings. Report it in one line: the issue, the verdict, the runner's own stated reason in
+  its words, and what the issue blocks.
+- When one fails, stalls or is cancelled with no results comment, report it in one line: the job's
+  state, its `note` if it has one, and that there is no results comment.
+- Do not read the job's log, the run directory or the rest of the results comment. Do not suggest
+  a cause, and do not recommend a fix or a rerun.
+- Name the session that does that work. For a testnet run that ended in anything but a clean pass,
+  it is `testnet-run-analysis` on the run issue. For a comparison whose coordination issue says it
+  belongs to an experiment, it is `testnet-experiment-readout` on the comparison issue, whatever
+  its verdict. Where the coordination issue has a `Reading the results` section, follow it.
+- If the verdict or the warnings say that resources may still be running, or a testnet run died
+  with no results comment, put that first under "Needs you": a deployment may still be up and
+  billing. Do not check the providers yourself.
+- A finished issue in `In Review` is waiting for me to accept it, and the issues it blocks wait
+  with it. List it under "Needs you" once, with what it releases.
+- These jobs run for hours. antops sends its own overdue notice for them, and the watch passes it
+  on. Record each run's hard ceiling in the state file when you first read the issue. An overdue
+  notice for a run that is still inside its ceiling is not a problem: say so in one line.
 
 ### Starting
 
@@ -79,7 +114,9 @@ Start it with the Monitor tool:
 
 The script polls antops every minute and prints a line only when one of the plan's jobs changes: a
 new job, a change of state, verdict or Linear status, an overdue notice, a waiting error, or a job
-running longer than three hours. Lines that need me start with `ATTENTION:`. It keeps its own state
+running longer than three hours. The three-hour line is not printed for testnet runs, maintenance
+runs or research jobs, which antops has its own overdue notice for. Lines that need me start with
+`ATTENTION:`. It keeps its own state
 in the `.json` file, so a restarted watch reports what changed while it was down, and nothing twice.
 It sees only antops jobs; `hitl` issues and issues no one has submitted yet are covered by the
 heartbeat.
@@ -88,7 +125,9 @@ When an event arrives:
 
 1. Work out what it means for the issue it names. Read that issue's Linear status and attachments,
    and its newest comments if the job finished or failed. If a job failed, stalled or needs review,
-   run `antops show <issue> --json` and read the last 50 lines of the job's `log_path`.
+   run `antops show <issue> --json` and read the last 50 lines of the job's `log_path`. For a
+   testnet run, a maintenance run or a comparison, follow "Testnet runs, maintenance runs and
+   comparisons" above in place of this step.
 2. If an issue reached `Done`, look up in the state file the issues it was blocking, and check
    whether each of them is now ready, and whether a check to make by hand is now due.
 3. Update the state file and report, as below.
@@ -120,7 +159,8 @@ Linear:
 - An issue that has been ready for some time with nothing started for it.
 
 For each problem, say what it is, what you found that explains it, and what you recommend. Keep it
-to two or three sentences.
+to two or three sentences. A testnet run, a maintenance run or a comparison gets the one line
+described in its section above, with no explanation and no recommendation.
 
 ### Reporting
 
@@ -164,9 +204,13 @@ this one. These are:
   a later issue depends on, so that issue's description may need editing before it starts. Read the
   pull request's description to find this, not its diff.
 - Something the plan did not foresee, which needs the plan or the order of the work changed.
-- Every issue reaching `Done`, which calls for checking the result as a whole.
+- Every issue reaching `Done`, which calls for checking the result as a whole. This does not apply
+  to a plan made only of testnet runs, maintenance runs and comparisons: there is no pull request
+  to check, and the result is read by the session its coordination issue names.
 
 ### Finishing
 
 When every issue in the list is `Done`, stop the watch, show the final table, send a notification,
-and tell me to run `coordinate-plan` for the completion check.
+and tell me to run `coordinate-plan` for the completion check. For a plan made only of testnet runs,
+maintenance runs and comparisons, tell me in its place which session reads the result, as the
+coordination issue's `Reading the results` or `Done means` section says.

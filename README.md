@@ -34,9 +34,11 @@ with. claunch reads it to suggest that prompt:
 | Planning issue for a written personal plan, such as routines or habits | `personal-plan-from-linear-issue-grill` |
 | `hitl` issue that is not a planning issue | `hitl-task` |
 | `Coordination: ...` issue | `coordinate-plan`; `coordinate-watch` can also be run on it (below) |
+| `Coordination: ...` issue written by a testnet planning prompt | `coordinate-watch` |
 | `Planning coordination: ...` issue | `coordinate-breakdown` |
 | `Design review: ...` issue | `design-review`; `design-review-response` is run on it too (below) |
 | Testnet issue from `investigation-findings-grill` | `plan-testnet-grill` |
+| Planning issue for an experiment of several testnet runs, and the follow-up planning issue for each later stage | `plan-testnet-experiment-grill` |
 | `afk` issue | None, because antops runs them |
 
 `coordinate-watch` is a companion to `coordinate-plan`, not a replacement. It is kept open while the
@@ -59,6 +61,9 @@ its own. The session then stays open to discuss the run, and it posts the accoun
 raises a new planning issue only when asked. Use it in place of going back to the planning session,
 which has usually used much of its context by then.
 
+`testnet-experiment-document` and `testnet-experiment-readout` are not named by any issue. See
+"Testnet experiments" below for when to run them.
+
 `afk-task` is not named by any issue either. Run it on an `afk` issue for a repository that antops
 does not support yet, to start by hand work that antops would otherwise run. The issue is still
 written to be carried out unattended; the prompt only tells the agent to read it, set it to
@@ -78,8 +83,9 @@ tells the agent to write the line.
 
 ## Design reviews
 
-A design review is optional. The planning prompts that produce a design ask whether you want one, and
-`testnet-plan-document` asks for a testnet plan. `open-subject-breakdown-from-linear-issue-grill`
+A design review is optional. The planning prompts that produce a design ask whether you want one,
+`testnet-plan-document` asks for a testnet plan, and `testnet-experiment-document` asks for a stage
+of a testnet experiment. `open-subject-breakdown-from-linear-issue-grill`
 does not ask, because a breakdown is not a design. On a yes, the session creates a
 `Design review: ...` issue that blocks the output issues, so none of them starts until the review is
 closed.
@@ -118,6 +124,47 @@ codex --no-daemon -C <dir> -s read-only -a on-request --search -- "$(sed 's/^LIN
 - Add `-m <model>` to use a model other than the default in `~/.codex/config.toml`.
 - Codex asks you to approve each comment it posts. In a git repository it has not seen before, it
   first asks whether you trust the directory.
+
+## Testnet experiments
+
+Use these prompts for an experiment: several testnet runs that together answer one question, such
+as which change caused a regression. For a single run, use `plan-testnet-grill`.
+
+An experiment runs in stages. A stage is a set of runs that can all be specified now, because none
+of them depends on the result of another. You do not work the stages out beforehand:
+
+- List the runs you have in mind in the planning issue. Grouping them is optional.
+- The first `plan-testnet-experiment-grill` session proposes the stages, and you agree them in the
+  interview. It creates issues for the first stage only, and records the later stages as an outline
+  in the follow-up planning issue.
+- Each later session decides its stage again from the result of the stage before it, so the outline
+  can change.
+
+For each stage:
+
+1. Run `plan-testnet-experiment-grill` on the planning issue. It creates the run issues, a
+   comparison issue, a coordination issue and a follow-up planning issue for the next stage.
+2. Run `testnet-experiment-document` on the same issue. It writes the stage's document and offers a
+   design review.
+3. Submit the runs with the commands in the coordination issue, and start `coordinate-watch` on
+   the coordination issue. Keep it open while the runs execute.
+4. Each run stops in `In Review`. If it ended in anything but a clean pass, run
+   `testnet-run-analysis` on it. Move it to `Done` to accept it. The comparison can start once
+   every run is `Done`.
+5. When the comparison has posted its results, run `testnet-experiment-readout` on the comparison
+   issue. It records the result in the follow-up planning issue, or concludes the experiment.
+6. If the experiment continues, run `plan-testnet-experiment-grill` on the follow-up planning
+   issue, and repeat from step 2.
+
+### Coordinating a stage
+
+Use `coordinate-watch` on the stage's coordination issue, not `coordinate-plan`.
+
+- `coordinate-watch` reports each verdict in one line and names the prompt to run next. It does not
+  diagnose a failed run.
+- Do not run `coordinate-plan` when the stage finishes. The readout in step 5 finishes it.
+- Run `coordinate-plan` only when `coordinate-watch` tells you to, which is when a tool change's
+  merged pull request changes what a run issue should say.
 
 ## Issue templates
 

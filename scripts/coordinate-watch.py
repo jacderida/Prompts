@@ -11,8 +11,10 @@ Used by the `coordinate-watch` prompt, through Claude Code's Monitor tool: every
     coordinate-watch.py watch --state FILE [--interval SECONDS] [--stuck-hours HOURS] ISSUE...
         Poll `antops list --json` and print one line for each change to a job of these issues:
         a new job, a change of state, verdict or Linear status, an overdue notice, a waiting
-        error, or a job that has been running longer than --stuck-hours. Lines that need the
-        user start with `ATTENTION:`. The last seen state is kept in FILE, so a restarted watch
+        error, or a job that has been running longer than --stuck-hours. That last line is not
+        printed for a job type antops sends its own overdue notice for, such as a testnet run,
+        since those run for hours when all is well. Lines that need the user start with
+        `ATTENTION:`. The last seen state is kept in FILE, so a restarted watch
         reports what changed while it was down and nothing twice. The first watch on a new FILE
         takes a baseline and prints one line saying so.
 
@@ -39,6 +41,10 @@ TRACKED = (
     "acknowledged_at",
 )
 BAD_STATES = {"failed", "stalled", "needs_review", "canceled"}
+# Types antops has its own overdue tripwire for. They run for hours when all is well, so the
+# --stuck-hours line would fire on every one of them. antops's notice, printed as `overdue`,
+# covers them.
+OWN_TRIPWIRE = {"testnet-run", "maintenance-run", "research"}
 BAD_VERDICTS = {"FAIL", "FAILED", "BLOCKED", "ABANDONED", "CI-FAILING", "NOT-REVIEWED", "WARN"}
 
 
@@ -169,6 +175,7 @@ def watch(args):
             claimed = parse_time(job.get("claimed_at"))
             if (
                 job["state"] == "running"
+                and job["type"] not in OWN_TRIPWIRE
                 and claimed
                 and now - claimed > dt.timedelta(hours=args.stuck_hours)
                 and jid not in state["stuck"]
