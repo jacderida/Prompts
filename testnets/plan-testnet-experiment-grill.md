@@ -52,19 +52,22 @@ The session is done when the frontier is empty: every branch of the design tree 
 left silently assumed. Do not act on it until the user confirms you have reached a shared
 understanding.
 
-Before the first round, print the experiment as you see it, in this order. Use fairly simple prose
-without excessive use of parentheses. The user knows the domain but may not have written the changes
-involved.
+The interview goes in phases, set out under "The phases" below. I cannot judge a whole experiment
+in one sitting, so show me only what the current phase needs. These rules take precedence over
+asking the whole frontier in one round:
 
-1. The question, and what is already known that bears on it.
-2. A table of the runs: what each one varies, which run it is read against, and the stage you would
-   put it in.
-3. The decision table as you would draft it.
-4. What you think is missing or does not earn its place.
+- Do not start a phase until I have agreed the one before it. When a phase is settled, say so in
+  one line and move on.
+- Keep each round to the current phase, and to five questions at most. If the frontier is larger,
+  ask first the questions that the others depend on.
+- Put at most one table in a message, and keep it to what that message asks me to decide. A message
+  that asks me to decide something should fit on one screen.
+- Do not show a draft of something a later phase settles, such as outcomes or thresholds while we
+  are still agreeing the runs. Keep it in your notes until its phase.
 
-Hold this, and the first round, until you have gathered all your facts, including waiting for any
-delegated agents to finish. I will challenge the list of runs, and it will probably change over the
-rounds as runs are added, dropped or moved between stages.
+Use fairly simple prose without excessive use of parentheses. I know the domain but may not have
+written the changes involved. Hold your first message until you have gathered the facts the first
+phase needs, including waiting for any delegated agents to finish.
 
 ---
 
@@ -116,56 +119,70 @@ This prompt plans one stage. Work out which from the issue:
   The outline is a proposal, not a decision. Decide the next stage with me from the result: confirm
   the outline, change it, add a run nobody anticipated, or conclude that the experiment has its
   answer. If no run is needed, create no issues, say so in the summary comment and finish.
+  Otherwise go through the phases below for the runs of this stage. Phase 1 starts from the
+  outline's runs for the result we got, and what earlier sessions settled is not asked again.
 
-### What to settle
+### The phases
 
-**The question.** One sentence that the experiment answers, and what will count as an answer.
-Separate what has been measured from what has been inferred. List the candidate explanations,
-including the ones the proposed runs do not test, such as the environment or the measurement itself.
+**Phase 1: the runs.** This phase only establishes what the runs are. Open with the question in one
+or two sentences, then one table of the runs the issue proposes: a short name for each, the build
+of each binary, what the run varies and the run it is read against. Under the table, give one line
+for each run whose build does not exist yet or that you could not make sense of. Show nothing else:
+no outcomes, thresholds, stages or controls, and no view yet on whether a run is worth having. The
+rounds in this phase are about whether the table describes the runs I have in mind. Check by
+reading that each build exists, that a released client can talk to the node version it is paired
+with, and that the tool can deploy the combination. The phase ends when I agree the list.
 
-**Whether each run earns its place.** For every run, list its possible outcomes, what each one
-would mean and what we would do next. Then check:
+**Phase 2: the stages.** One table: each run, whether it belongs in this stage or a later one, and
+the reason in a few words. Apply one rule to each run. It belongs in this stage if it is worth
+running whatever the other runs show, and everything needed to specify it is known today. Otherwise
+it belongs to a later stage. If the issue already groups the runs, test that grouping against the
+rule. I may move a run forward to save a round trip, at the risk of wasting it. Then settle whether
+the runs of this stage are launched together or one after another, with the number of testnets
+that may be up at once and what that costs.
 
-- A run whose outcomes all lead to the same next step tells us nothing we would act on. Recommend
-  dropping it.
-- An outcome with no next step is a gap. One that is often missed is the effect not reproducing at
-  all.
-- Two candidate explanations that no run tells apart need a run, or a statement that we accept not
-  knowing.
-- Where the runs form a grid, such as node version against client version, show which cells are
-  covered and say what each missing cell would add.
+A run in a later stage gets one line only: the condition under which it would be run. Do not
+evaluate or specify it. That is for the session that plans its stage.
 
-Put thresholds in the decision table now. "Slower" needs a figure, agreed before the runs, so that
-the result is not argued over afterwards.
+**Phase 3: whether each run earns its place.** Take the runs of this stage one at a time. For each
+run, in one message:
 
-**Controls and confounds.** Everything that is not being varied is the same in every run: the
-profile and shape, the `saorsa-deploy` version, the chain, the durations and windows, the client
-load, the regions and providers. List what is held the same. Then list what cannot be held the same,
-such as the time of day or a provider's condition, and settle how each is handled: running the runs
-at the same time, repeating a run, or accepting it and saying so.
+- its possible outcomes, four at most, with what each would mean and what we would do next;
+- any figure an outcome needs, such as how much slower counts as slower, as a question with your
+  recommendation, so that the result is not argued over afterwards;
+- your recommendation: keep it, drop it or change it. A run whose outcomes all lead to the same
+  next step tells us nothing we would act on, so recommend dropping it.
 
-**Noise.** Find what earlier runs of the same shape show about the difference between two runs of
-the same build. Settle whether any run needs repeating before a difference can be believed.
+Wait for my answer before the next run. Runs that are repeats of each other can share a message.
 
-**Whether each run can be built.** For each run, the exact build of each binary, and whether it
-exists. Check by reading: that a released client can talk to the node version it is paired with,
-that the tool can deploy the combination, and what a set of changes on an older version would need.
-A build that does not exist yet needs an issue that makes it, as under "Other issues" below.
+After the last run, raise what is missing, one gap at a time, each as a question with your
+recommendation: add a run, or accept not knowing.
 
-**Stages.** Apply one rule to each run. It belongs in this stage if it is worth running whatever
-the other runs show, and everything needed to specify it is known today. Otherwise it belongs to a
-later stage. If the issue already groups the runs, test that grouping against the rule. Put the
-result to me with a recommendation. I may move a run forward to save a round trip, at the risk of
-wasting it. Runs in one stage may be launched together or one after another: settle which, with the
-number of testnets that may be up at once and what that costs.
+- An outcome with no next step. One that is often missed is the effect not reproducing at all.
+- Two candidate explanations that no run tells apart, including ones outside the builds, such as
+  the environment or the measurement itself.
+- A missing cell where the runs form a grid, such as node version against client version.
 
-Later stages are an outline only: the candidate runs and the condition under which each would be
-run. Do not specify them.
+A run we add goes back through phase 2 and this phase. The decision table is the record of what we
+agreed run by run. Do not show it whole for approval. Write it into the issues and the summary
+comment at the end, and show it only if I ask.
 
-**What the comparison reads.** Which figures answer the question, from which window of each run,
-and how they are read. Agree what each run retains for the comparison, and what a later stage will
-need from this stage's runs, such as the base run's registry id or a retained stack. Anything kept
-for a later stage bills until that stage is over, so agree it explicitly.
+**Phase 4: controls, confounds and noise.** Everything that is not being varied is the same in
+every run: the profile and shape, the `saorsa-deploy` version, the chain, the durations and
+windows, the client load, the regions and providers. Give the list of what is held the same for me
+to confirm. Then take what cannot be held the same, such as the time of day or a provider's
+condition, one question each: running the runs at the same time, repeating a run, or accepting it
+and saying so. Find what earlier runs of the same shape show about the difference between two runs
+of the same build, and settle whether any run needs repeating before a difference can be believed.
+
+**Phase 5: what the comparison reads.** Which figures answer the question, from which window of
+each run, and how they are read. What makes a run unusable, such as a chain restart or an upgrade
+part way through. What each run retains for the comparison, and what a later stage will need from
+this stage's runs, such as the base run's registry id or a retained stack. Anything kept for a
+later stage bills until that stage is over, so agree it explicitly.
+
+Then specify the stage, as the sections below describe. A build that does not exist yet needs an
+issue that makes it, as under "Other issues".
 
 ### Limits of this session
 
