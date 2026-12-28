@@ -146,11 +146,13 @@ For each stage:
    comparison issue, a coordination issue and a follow-up planning issue for the next stage.
 2. Run `testnet-experiment-document` on the same issue. It writes the stage's document and offers a
    design review.
-3. Submit the runs with the commands in the coordination issue, and start `coordinate-watch` on
-   the coordination issue. Keep it open while the runs execute.
+3. Submit the runs with `antops submit testnet-run <issue>` and the comparison with
+   `antops submit maintenance-run <issue>`. The comparison is a maintenance run, not a testnet
+   run. The coordination issue gives each command. Then start `coordinate-watch` on the
+   coordination issue, and keep it open while the runs execute.
 4. Each run stops in `In Review`. If it ended in anything but a clean pass, run
-   `testnet-run-analysis` on it. Move it to `Done` to accept it. The comparison can start once
-   every run is `Done`.
+   `testnet-run-analysis` on it. Move it to `Done` to accept it. antops holds the comparison in
+   its queue until every run is `Done`, then starts it.
 5. When the comparison has posted its results, run `testnet-experiment-readout` on the comparison
    issue. It records the result in the follow-up planning issue, or concludes the experiment.
 6. If the experiment continues, run `plan-testnet-experiment-grill` on the follow-up planning

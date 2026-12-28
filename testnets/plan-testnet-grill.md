@@ -80,7 +80,10 @@ should also consider those as part of this planning session.
 
 You could also consider whether we need an A/B comparison to establish whether the change is working
 well; sometimes this can be required, but not always. If a comparison is required, we need to raise
-a separate Linear issues for the reference testnet run and performing the comparison.
+a separate Linear issues for the reference testnet run and performing the comparison. The
+comparison is carried out as a maintenance run, not as a testnet run, since it deploys nothing. Put
+it in the `Maintenance Runs` project, written as "Maintenance runs" below describes, so that antops
+accepts it as a `maintenance-run` job.
 
 Some things you should bear in mind:
 - My deployment tool will cover the deployment of the testnet using an ant-node binary built from

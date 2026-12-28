@@ -253,20 +253,45 @@ Each stage has one comparison issue. It is carried out unattended once the stage
 finished. It deploys nothing: it reads the runs, evaluates the rules and reports which outcome in
 the decision table the results match.
 
-- It goes in the `Testnet Runs` project, with the `afk` label and a model label agreed with me, and
-  is titled `Comparison: <the question it answers>`, as "Issue titles" describes.
-- There is no template for it. Read the most recent finished `Comparison: ...` issue in
-  `Testnet Runs` and follow its shape: purpose, inputs, preconditions, procedure, rules, verdict
-  and literal commands.
-- Each rule compares one run with the run it is read against, using the threshold from the decision
-  table. Check every command against the tool's `--help`.
+A comparison is carried out as a maintenance run, not as a testnet run. antops refuses a
+`maintenance-run` job for an issue outside the `Maintenance Runs` project, and the runner abandons
+an issue that lacks the sections it needs, so:
+
+- It goes in the `Maintenance Runs` project, with the `afk` label and a model label agreed with me,
+  and is titled `Comparison: <the question it answers>`, as "Issue titles" describes. Its command
+  in the coordination issue is `antops submit maintenance-run <issue>`.
+- It runs `saorsa-deploy`, so it must meet what the maintenance runner asks of such an issue. Read
+  this file before you write it, and follow it exactly:
+
+  ```
+  /home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-maintenance-from-issue/saorsa-deploy.md
+  ```
+
+  If the file does not exist, stop and tell me to update my antops checkout with `git pull`. It
+  asks for an exact `saorsa-deploy` version, which is the one the runs used, and for the headings
+  `## Purpose`, `## Target`, `## Procedure`, `## Preconditions`, `## Validation`,
+  `## Stop conditions` and `## Hard ceiling`. Agree the hard ceiling with me.
+- `## Target` names the deployments the comparison reads and the retained stacks it may destroy.
+  The runner touches nothing the issue does not name.
+- `## Procedure` gives every command literally, checked against the tool's `--help`. Add a
+  `## Rules` section: each rule compares one run with the run it is read against, using the
+  threshold from the decision table, and is `PASS`, `FAIL` or `NOT ASSESSED`.
 - A run that was abandoned, or that did not produce its measurement, makes the rules it feeds
   `NOT ASSESSED`. The comparison still runs.
-- After the rules, under a heading `Outcome`, the comparison names the row of the decision table
-  that the results match, or says that no row matches. It does not recommend what to do next. That
-  is for the readout.
-- It destroys what the runs retained for it, unless a later stage needs it.
+- `## Validation` checks that the comparison was carried out, not what it found: every figure was
+  computed or recorded as not assessed, the comment was posted, and what was to be destroyed is
+  gone. A rule that fails is a finding, not a failed check. The job's verdict then says whether the
+  comparison completed, and the rules say what it showed.
+- Tell the runner what its results comment must hold beyond the usual: the result of each rule
+  with its measured value and threshold, and then, under a heading `Outcome`, the row of the
+  decision table that the results match, or that no row matches. It does not recommend what to do
+  next. That is for the readout.
+- It destroys what the runs retained for it, unless a later stage needs it. The runner destroys
+  only what the issue states exactly, so give each destroy command and what to verify afterwards.
 - Every run in the stage blocks it.
+
+An earlier `Comparison: ...` issue in `Testnet Runs` shows the kind of inputs, rules and commands a
+comparison needs. Do not copy its project or its headings.
 
 ### Other issues
 
@@ -327,7 +352,8 @@ this order:
 - `Issues`: a table with the columns order, issue, kind (`afk` or `hitl`), model, run with and
   blocked by. The `run with` cell is the exact `antops submit <job type> <issue>` command for an
   `afk` issue, with the job type its project calls for (`testnet-run`, `maintenance-run` or
-  `repo-change`), and `hitl-task` for a `hitl` one. Give issues that can run at the same time the
+  `repo-change`), and `hitl-task` for a `hitl` one. The comparison's job type is
+  `maintenance-run`. Give issues that can run at the same time the
   same order number. The follow-up planning issue is not in the table: name it in one line under
   the table as not part of this coordination.
 - `Order`: what must happen in what order and why, how many testnets may be up at once, and

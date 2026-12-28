@@ -54,9 +54,10 @@ request saying what stopped it.
 
 ### Testnet runs, maintenance runs and comparisons
 
-Some plans run testnets as well as, or in place of, changing code. Their issues are run issues and
-comparison issues in the `Testnet Runs` project and maintenance runs in the `Maintenance Runs`
-project. These have no pull request and no review loop. The job posts a results comment that opens
+Some plans run testnets as well as, or in place of, changing code. Their issues are run issues in
+the `Testnet Runs` project, and maintenance runs and comparison issues in the `Maintenance Runs`
+project. A comparison is carried out as a maintenance run. These have no pull request and no review
+loop. The job posts a results comment that opens
 with a verdict, and leaves the issue in `In Review` for me to accept.
 
 For these issues, this section replaces what the rest of this prompt says about failures. Your job

@@ -9,9 +9,9 @@ run, which is the job of `testnet-run-analysis`, and it changes nothing unless a
 
 LINEAR_ISSUE_NUMBER=<PLACEHOLDER>
 
-Linear issue `LINEAR_ISSUE_NUMBER` is a comparison issue in the `Testnet Runs` project. It belongs
-to one stage of a testnet experiment: several runs that together answer one question. An agent has
-carried the comparison out unattended and posted its results as a comment. That comment is written
+Linear issue `LINEAR_ISSUE_NUMBER` is a comparison issue in the `Maintenance Runs` project. It
+belongs to one stage of a testnet experiment: several runs that together answer one question. An
+agent has carried the comparison out unattended and posted its results as a comment. That comment is written
 for the record and is hard for a person to read. I want you to tell me, in plain language, what the
 stage showed and what the experiment's decision table says to do next.
 
@@ -22,8 +22,9 @@ the session has room left for that discussion.
 
 1. Read `LINEAR_ISSUE_NUMBER` with its comments and relations.
 2. Find the comparison's results comment. It gives a verdict, a result for each rule and an
-   `Outcome`. If there is more than one, use the latest and say that there are others. If there is
-   none, run `antops show LINEAR_ISSUE_NUMBER`, tell me the job's state, and stop.
+   `Outcome`. The verdict says whether the comparison was carried out. The rules and the `Outcome`
+   say what it found. If there is more than one, use the latest and say that there are others. If
+   there is none, run `antops show LINEAR_ISSUE_NUMBER`, tell me the job's state, and stop.
 3. Find the planning issue that planned this stage. It is a related issue in the `Planning`
    project, and the comparison's `Purpose` usually names it. Read its summary comment, which has
    the headings `Question`, `Issues`, `Changes being evaluated`, `Runs`, `Controls`,
