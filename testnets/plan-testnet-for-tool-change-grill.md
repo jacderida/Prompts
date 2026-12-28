@@ -93,6 +93,22 @@ any human input. Once we have that, the `afk` label should be applied to the iss
 that it can run unattended. Agree with me during the interview which model label to apply to the run
 issue. Recommend one based on the anticipated complexity of the run.
 
+### Issue titles
+
+A title is a short headline with no punctuation except the colon that ends its prefix. Everything
+else, such as builds, versions, commits, shape, durations, retention and the runs a comparison
+reads, goes in the description. Do not copy the titles of older issues in the project: many of
+them are not in this style.
+
+- A run issue is titled `Testnet run <deployment name>: <headline>`, for example
+  `Testnet run GEO-01: first repeat on the geographic staging network`.
+- A comparison issue is titled `Comparison: <the question it answers>`, for example
+  `Comparison: how much the three GEO repeat runs differ`.
+- A coordination issue is titled `Coordination: <subject>`.
+- A run that repeats an earlier one keeps its title and ends it with `second attempt`,
+  `third attempt` and so on.
+- Deployment names and identifiers such as `DEV-01`, `V2-1359` and `ADR-0026` keep their hyphens.
+
 Usually the run is the only issue. If the plan needs more, such as a maintenance run before it to
 prepare something or after it to clean up, raise each as its own issue however small. A maintenance
 run goes in the `Maintenance Runs` project, is `afk`, and carries the hard ceiling and the other

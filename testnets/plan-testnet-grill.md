@@ -100,6 +100,22 @@ If we need any changes for the deployment tool, these can be raised as a Linear 
 unattended by an agent and thus have the `afk` label applied. For this issue we should decide what
 model label to apply based on how comprehensive the changes are.
 
+### Issue titles
+
+A title is a short headline with no punctuation except the colon that ends its prefix. Everything
+else, such as builds, versions, commits, shape, durations, retention and the runs a comparison
+reads, goes in the description. Do not copy the titles of older issues in the project: many of
+them are not in this style.
+
+- A run issue is titled `Testnet run <deployment name>: <headline>`, for example
+  `Testnet run GEO-01: first repeat on the geographic staging network`.
+- A comparison issue is titled `Comparison: <the question it answers>`, for example
+  `Comparison: how much the three GEO repeat runs differ`.
+- A coordination issue is titled `Coordination: <subject>`.
+- A run that repeats an earlier one keeps its title and ends it with `second attempt`,
+  `third attempt` and so on.
+- Deployment names and identifiers such as `DEV-01`, `V2-1359` and `ADR-0026` keep their hyphens.
+
 ### Maintenance runs
 
 The plan may need work that is neither the run nor a change to the tool, such as publishing a build

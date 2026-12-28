@@ -184,6 +184,22 @@ later stage bills until that stage is over, so agree it explicitly.
 Then specify the stage, as the sections below describe. A build that does not exist yet needs an
 issue that makes it, as under "Other issues".
 
+### Issue titles
+
+A title is a short headline with no punctuation except the colon that ends its prefix. Everything
+else, such as builds, versions, commits, shape, durations, retention and the runs a comparison
+reads, goes in the description. Do not copy the titles of older issues in the project: many of
+them are not in this style.
+
+- A run issue is titled `Testnet run <deployment name>: <headline>`, for example
+  `Testnet run GEO-01: first repeat on the geographic staging network`.
+- A comparison issue is titled `Comparison: <the question it answers>`, for example
+  `Comparison: how much the three GEO repeat runs differ`.
+- A coordination issue is titled `Coordination: <subject>`.
+- A run that repeats an earlier one keeps its title and ends it with `second attempt`,
+  `third attempt` and so on.
+- Deployment names and identifiers such as `DEV-01`, `V2-1359` and `ADR-0026` keep their hyphens.
+
 ### Limits of this session
 
 This session designs the experiment and specifies one stage. It does not specify later stages.
@@ -195,7 +211,7 @@ a guide, that is more than four. Propose moving the least valuable run to the ne
 
 Each run is an issue in the `Testnet Runs` project, written to run unattended, with the `afk` label
 and a model label. Agree the model label for each with me, recommending one by the anticipated
-complexity of the run. Title them the way recent issues in that project are titled.
+complexity of the run. Title them as "Issue titles" describes.
 
 Some things to bear in mind for the specification:
 
@@ -238,7 +254,7 @@ finished. It deploys nothing: it reads the runs, evaluates the rules and reports
 the decision table the results match.
 
 - It goes in the `Testnet Runs` project, with the `afk` label and a model label agreed with me, and
-  is titled `Comparison: <the question it answers> (<the runs it reads>)`.
+  is titled `Comparison: <the question it answers>`, as "Issue titles" describes.
 - There is no template for it. Read the most recent finished `Comparison: ...` issue in
   `Testnet Runs` and follow its shape: purpose, inputs, preconditions, procedure, rules, verdict
   and literal commands.
