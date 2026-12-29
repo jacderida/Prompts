@@ -32,6 +32,9 @@ with. claunch reads it to suggest that prompt:
 | Issue that holds a half-formed idea or a brain dump | `idea-brainstorm-from-linear-issue` |
 | Planning issue to onboard a repository to antops | `antops-repo-onboarding-grill` |
 | Planning issue for a written personal plan, such as routines or habits | `personal-plan-from-linear-issue-grill` |
+| Planning issue to set up a project that is not software, as a binder project | `binder-project-setup-grill` |
+| A binder project's broad-item parent issue | `binder-project-item-plan-grill` |
+| A task in a binder project | `binder-project-task` |
 | `hitl` issue that is not a planning issue | `hitl-task` |
 | `Coordination: ...` issue | `coordinate-plan`; `coordinate-watch` can also be run on it (below) |
 | `Coordination: ...` issue written by a testnet planning prompt | `coordinate-watch` |
@@ -168,6 +171,25 @@ Use `coordinate-watch` on the stage's coordination issue, not `coordinate-plan`.
 - Run `coordinate-plan` only when `coordinate-watch` tells you to, which is when a tool change's
   merged pull request changes what a run issue should say.
 
+## Binder projects
+
+A binder project is a project that is not software, such as selling a flat or selling a record
+collection, run with Claude Code and Linear. Linear holds the work: each project is a Linear project,
+each broad item is a parent issue, and each task is a `hitl` sub-issue. A private repository for
+each project, called its binder and cloned at `~/projects/<slug>`, holds what has been learned:
+plans, dated and tagged notes, and the documents tasks produce, as HTML.
+
+| Prompt | What it does |
+| -- | -- |
+| `binder-project-setup-grill` | Sets a project up from a planning issue: the Linear project, a parent issue per broad item, and the binder |
+| `binder-project-item-plan-grill` | Plans one broad item, writes its plan and notes, and creates its tasks |
+| `binder-project-task` | Carries out one task with you, and writes what it learned into the binder |
+
+Start each session in the binder with `claunch new <ISSUE> -d <slug>`, and ask a quick question that
+belongs to no issue with `claunch new query -d <slug>`. The rules are in
+`reference/binder-project.md`. A new binder starts from the skeletons beside it,
+`reference/binder-project-claude-md.md` and `reference/binder-project-gitignore`.
+
 ## Issue templates
 
 Some planning prompts expect their issue to have a set shape. The shape is kept as a template in
@@ -192,7 +214,7 @@ not a particular team, works unchanged in either workspace.
 | `autonomi/` | Work only. These prompts are about the Autonomi network. |
 | `testnets/` | Work only. These prompts plan Autonomi testnets and analyse their runs. |
 | `templates/` | Either. Not prompts: issue templates. |
-| `reference/` | Either. Not prompts: files that prompts tell a session to read, such as the rules for the design store, the template its documents start from and the design review rubric. |
+| `reference/` | Either. Not prompts: files that prompts tell a session to read, such as the rules for the design store, the template its documents start from, the design review rubric, and the rules for binder projects with the skeleton `CLAUDE.md` and `.gitignore` a new binder starts from. |
 | `scripts/` | Either. Not prompts: scripts that prompts run, such as the watcher behind `coordinate-watch`. |
 
 Work-only prompts are not made workspace-aware; use them only in work sessions.
