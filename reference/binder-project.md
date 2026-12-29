@@ -14,7 +14,7 @@ rules are kept here, once.
 | Prompt | Folder | Started from |
 | -- | -- | -- |
 | `binder-project-setup-grill` | `planning/` | A `hitl` issue in `Planning` that describes the project |
-| `binder-project-item-plan-grill` | `planning/` | A broad item's parent issue |
+| `binder-project-item-plan-grill` | `planning/` | A broad item's parent issue, or a sub-item's issue |
 | `binder-project-task` | `helpers/` | A task, which is a `hitl` sub-issue of a broad item |
 
 ## Linear holds the work; the binder holds what was learned
@@ -26,11 +26,27 @@ else.
 | -- | -- | -- |
 | Project | One Linear project on the team, such as `Flat Sale` or `Record Sale` | A line `**Binder:** jacderida/<slug> at ~/projects/<slug>` in its description, and a target date if the project has one |
 | Broad item | A parent issue in the project, such as "Paint hallway" or "Catalogue the collection" | First line `` **Prompt to use:** `binder-project-item-plan-grill` `` |
-| Task | A `hitl` sub-issue of a broad item | First line `` **Prompt to use:** `binder-project-task` ``, and what done looks like |
+| Sub-item | A sub-issue of a broad item that is big enough to be planned on its own, such as "Decorate the main door" inside "Decorate the hallway", or "Grade the box sets" inside "Catalogue the collection". It has no `hitl` label | First line `` **Prompt to use:** `binder-project-item-plan-grill` `` |
+| Task | A `hitl` sub-issue of a broad item or of a sub-item | First line `` **Prompt to use:** `binder-project-task` ``, and what done looks like |
 | Research | An `afk` issue in the `Research` project, labelled `repo › personal-findings` and with a `model` label | Follows antops's research issue format, and blocks the tasks that need it |
 
 A binder project has no coordination issue. A broad item's parent issue and its sub-issues already
 show how the item is going. The parent issue stays `In Progress` while its tasks are open.
+
+**Sub-items.** When planning a broad item turns up a part big enough to need its own plan, the
+item-planning session creates it as a sub-item: a placeholder sub-issue, planned later in its own
+item-planning session. A sub-item is planned and worked exactly like a broad item: its tasks are its
+own `hitl` sub-issues, it has its own folder, plan and notes, and it stays `In Progress` while its
+tasks are open. Two things differ:
+
+- Its enclosing item's plan lists it as one step, and other steps can be blocked by it like any
+  task.
+- When it is planned, the enclosing item's `plan.html` and `[decision]` notes are read first and are
+  settled for it too, such as a paint already chosen for the whole hallway. Its own plan and notes
+  link back to the enclosing item.
+
+A sub-item can hold sub-items of its own in the same way, but keep the nesting shallow. Everything
+said below about a broad item applies to a sub-item.
 
 A task that waits on the real world, such as an order waiting to be delivered or a buyer who has not
 replied, stays open in Linear until it is done. It carries a `## Waiting` comment that says what is
@@ -47,7 +63,7 @@ things off in a file, keep a to-do list in it, or record that something is waiti
 CLAUDE.md                         standing context, layout and rules (Markdown, read by Claude Code)
 .gitignore                        contains `files/`, which ignores a folder of that name at any depth
 reference/                        records about the whole project, as HTML, created only when needed
-items/<PARENT-ID>-<slug>/         one folder per broad item, e.g. items/PER-80-paint-hallway/
+items/<PARENT-ID>-<slug>/         one folder per broad item or sub-item, e.g. items/PER-80-paint-hallway/
   .gitkeep                        keeps the folder in git until it holds a document
   plan.html                       written by the item-planning session
   notes.html                      the findings log
@@ -63,6 +79,9 @@ items/<PARENT-ID>-<slug>/         one folder per broad item, e.g. items/PER-80-p
   can stay.
 - A broad item added later, as a parent issue written by hand, has no folder yet. The first session
   for it creates `items/<PARENT-ID>-<slug>/`.
+- A sub-item's folder sits beside the others, never inside its enclosing item's folder, such as
+  `items/PER-95-decorate-the-main-door/` beside `items/PER-80-decorate-the-hallway/`. That keeps every
+  search over `items/*/` working. Its first session creates it.
 - To find an item's folder, list `items/<PARENT-ID>-*`. The identifier is what identifies it; do not
   rename a folder when an issue's title changes.
 - Name a task's documents by what they hold, such as `chosen-materials.html`, `order-list.html` or

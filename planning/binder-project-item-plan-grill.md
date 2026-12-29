@@ -60,8 +60,8 @@ including waiting for any delegated agents to finish.
 ---
 
 I want you to read Linear issue `LINEAR_ISSUE_NUMBER`. It is the parent issue of one broad item in a
-binder project, a project that is not software. We will plan how the item gets done and break it into
-tasks.
+binder project, a project that is not software, or a sub-item inside one, as "Sub-items" in
+`binder-project.md` describes. We will plan how the item gets done and break it into tasks.
 
 ### Reading
 
@@ -78,7 +78,11 @@ binder projects, and you follow it throughout. Then read:
    file in the item's `files/`. Claude Code reads images and PDFs from their paths, so look at each
    one. If the item has no folder yet, note that you will create it.
 4. Any `Open question:` entries in the item's `notes.html`. Each one belongs in this interview.
-5. Any existing sub-issues of the parent issue. If the item has been planned before, this session
+5. If `LINEAR_ISSUE_NUMBER` has a parent issue, it is a sub-item. Read its enclosing item: the parent
+   issue and its `## Outcome` comment, and that item's `plan.html` and `notes.html` in its folder
+   `items/<ENCLOSING-ID>-*/`. Repeat for each enclosing item above it. Treat the plan and the
+   `[decision]` notes of every enclosing item as settled for this one too, unless I reopen them.
+6. Any existing sub-issues of the parent issue. If the item has been planned before, this session
    revises that plan: treat what `plan.html` and the `[decision]` notes record as settled unless I
    reopen it, and change only what needs to change.
 
@@ -117,6 +121,25 @@ Each task is a `hitl` sub-issue of `LINEAR_ISSUE_NUMBER`, in the same project an
   own.
 - Do not give tasks a `model` label. Do not create a coordination issue: a binder project has none.
 
+### Sub-items
+
+When a part of the item is big enough to need its own plan, and we agree it, create it as a sub-item
+instead of a task, as "Sub-items" in `binder-project.md` describes:
+
+- It is a sub-issue of `LINEAR_ISSUE_NUMBER`, in the same project and on the same team, with no
+  `hitl` or `model` label, left in `Todo`.
+- Its description's first line must be, in this exact form:
+
+  ```
+  **Prompt to use:** `binder-project-item-plan-grill`
+  ```
+
+- After that line, say in a sentence or two what the sub-item covers and what this plan already
+  settles for it.
+- Do not plan it or create its tasks now; it is planned in its own session. Do not create its folder
+  either: its first session does.
+- Add blocking relations to and from it like any task.
+
 ### Research issues
 
 When something needs proper investigation before a task can be done, and we agree it, create an
@@ -137,10 +160,11 @@ Agree each research issue's questions, boundaries and ceiling with me in the int
 
 When I confirm that we have reached a shared understanding:
 
-1. Create the task sub-issues and any research issues, with their relations.
+1. Create the task sub-issues, any sub-items and any research issues, with their relations.
 2. In the binder, create the item's folder `items/<LINEAR_ISSUE_NUMBER>-<slug>/` if it does not exist.
 3. Write `plan.html` in the item's folder, with the sections `binder-project.md` gives and each
-   task's identifier, or update it in place if it exists.
+   task's and sub-item's identifier, or update it in place if it exists. For a sub-item, link to the
+   enclosing item's plan near the top.
 4. Add entries to the item's `notes.html` for every decision, price, piece of advice and finding that
    came up, in the format `binder-project.md` gives. Create the file if it does not exist. Settle each
    `Open question:` entry you dealt with by adding a new entry that answers it.
@@ -154,7 +178,7 @@ in your final summary and carry on; it must never stop the session.
 ### Finishing
 
 Add a comment to `LINEAR_ISSUE_NUMBER` headed `## Outcome`, with a human-readable summary of the plan
-and the decisions we made, the tasks and research issues created, with their identifiers, and the
+and the decisions we made, the tasks, sub-items and research issues created, with their identifiers, and the
 binder files that changed. Later sessions rely on that comment.
 
 Leave `LINEAR_ISSUE_NUMBER` `In Progress`. A broad item is done when its tasks are, not when it is

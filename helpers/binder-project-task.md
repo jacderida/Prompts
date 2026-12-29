@@ -20,7 +20,9 @@ The task came out of a planning session for its broad item. The choices in the i
 agreed with me, so treat them as settled unless I reopen one. Read:
 
 1. The issue, its comments and its relations.
-2. Its parent issue, the broad item, and the `## Outcome` comment the planning session left on it.
+2. Its parent issue, the broad item or sub-item, and the `## Outcome` comment the planning session
+   left on it. If that item is a sub-item, also read its enclosing item's `plan.html` and `[decision]`
+   notes, because they are settled for this task too.
 3. The Linear project. Find the binder from its `**Binder:**` line and check that this session is
    running in the binder's clone, as "Finding the binder" in `binder-project.md` describes. If it is
    not, stop there and tell me how to relaunch.
@@ -39,8 +41,9 @@ We are only doing this task.
 
 Check these and tell me, without changing anything, if any does not hold:
 
-- The issue has the `hitl` label and is a sub-issue of a broad item. If it is the broad item's parent
-  issue, it needs `binder-project-item-plan-grill` instead.
+- The issue has the `hitl` label and is a sub-issue of a broad item or a sub-item. If it is a broad
+  item's parent issue, or a sub-item, which carries the `binder-project-item-plan-grill` line, it
+  needs `binder-project-item-plan-grill` instead.
 - Its status is `Todo`. `In Progress` is also fine when an earlier session started the task and left
   a `## Waiting` or `## Blocked` comment, and `Blocked` is fine with a `## Blocked` comment. In that
   case, pick the work up from what the latest comment says is outstanding.
