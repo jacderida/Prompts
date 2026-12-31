@@ -69,15 +69,22 @@ CLI is a likely cause. Change nothing else until every ID works.
 Name each label with the exact ID. antops and claunch pass the name straight to the CLI, so a typo
 only shows up when a session fails to start.
 
-Create the labels in both workspaces with the `linear` CLI, because this session's Linear tools
-reach one workspace only. Run these for each ID that does not have its label yet, taking the colour
-from the V2 team's other `claude-*` labels:
+Add the labels with `linear labels add`, which reaches both workspaces. Do not use this session's
+Linear tools for this, and do not ask me to add labels by hand. These are the commands for one
+model:
 
 ```
 linear labels add <id> --workspace work --team INFRA --group model
 linear labels add <id> --workspace personal --team PER --group model
-linear labels add <id> --workspace work --team V2 --color <hex> --description "Implement with Claude <name>"
+linear labels add <id> --workspace work --team V2 --color grey --description "Implement with Claude <name>"
 ```
+
+`--color` is needed only for V2. A label in the `model` group takes the group's colour, which is the
+same grey.
+
+Run both of the `labels ls` commands below first, and leave out any label that already exists. Show
+me every command that is still needed, for all three teams, and wait for one confirmation. Then run
+them all. If a command fails, show me the error and stop before the next one.
 
 Verify all three teams with these commands, which read either workspace:
 
