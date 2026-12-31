@@ -85,9 +85,9 @@ implementation and listing all the issues to take it to completion, with the rep
 of each, though it's important to say, planning issues should *not* be part of the coordinator
 issue, since they are to be considered separately and are not part of the implementation solution.
 The purpose of this issue is for a human to start another agent session to keep track of the work
-and check its progress against the plan. We can always use Opus 5 for the model for the coordinator.
-Title the issue "Coordination: <subject>", and label it `coordination` as well as `hitl`, so
-coordination issues can be found by label.
+and check its progress against the plan. We can always use the newest Opus in Linear's `model` group
+for the coordinator. Title the issue "Coordination: <subject>", and label it `coordination` as well
+as `hitl`, so coordination issues can be found by label.
 
 Once the coordination issue exists, put it on my list for today. If the `workday` command is
 available, run `workday add <identifier> --source planning` with the coordination issue's identifier.

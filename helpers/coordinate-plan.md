@@ -34,7 +34,7 @@ Each issue in the list carries its own state in Linear:
 
 - The `afk` or `hitl` label. An `afk` issue is carried out unattended by an agent. A `hitl` issue is
   one I do together with an agent, using the `hitl-task` prompt.
-- A model label, such as `claude-opus-5-5`, naming the model to run it with.
+- A label from the `model` group, naming the Claude model to run it with.
 - Its status.
 - Its blocking relations, which give the order of the work.
 

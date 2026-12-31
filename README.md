@@ -36,6 +36,7 @@ with. claunch reads it to suggest that prompt:
 | A binder project's broad-item parent issue | `binder-project-item-plan-grill` |
 | A task in a binder project | `binder-project-task` |
 | `hitl` issue that is not a planning issue | `hitl-task` |
+| `hitl` issue to adopt new Claude models | `claude-model-release` |
 | `Coordination: ...` issue | `coordinate-plan`; `coordinate-watch` can also be run on it (below) |
 | `Coordination: ...` issue written by a testnet planning prompt | `coordinate-watch` |
 | `Planning coordination: ...` issue | `coordinate-breakdown` |
@@ -190,15 +191,45 @@ belongs to no issue with `claunch new query -d <slug>`. The rules are in
 `reference/binder-project.md`. A new binder starts from the skeletons beside it,
 `reference/binder-project-claude-md.md` and `reference/binder-project-gitignore`.
 
+## Adopting a new Claude model
+
+The label group named `model` in Linear is the list of Claude models. antops accepts the models in
+it, and claunch's model picker lists them, newest first. Each label is named with the exact ID that
+`claude --model` takes. Adopting a model needs no release of either tool.
+
+When a model you want to use is released:
+
+1. Create a `hitl` issue in the `Tooling` project from `templates/claude-model-release-issue.md`,
+   with the name and ID of each new model.
+2. Start it with `claunch new <ISSUE>` on the machine that runs the antops jobs, and accept the
+   `claude-model-release` prompt.
+
+The session goes through these steps with you, and asks before it changes anything:
+
+1. Check that the `claude` CLI accepts each new ID.
+2. Add the labels: to the `model` group on INFRA (work) and PER (personal), and as a plain label on
+   V2. Old models are kept unless you ask to retire one.
+3. Set the default models for antops in `~/.config/antops/env`, and restart its daemon.
+4. Move the claunch routines to a new model, if you want to.
+5. Add a `modelSettings` entry to the Claude Code settings, if you want one.
+6. Find old model IDs in these prompts, the antops and claunch READMEs and `release-ops`, and fix
+   the ones you agree to.
+7. Record what changed on the issue, and close it.
+
+Do not name a model ID in a prompt as a recommendation or a default, because it goes out of date.
+Write "the newest Opus in Linear's `model` group" for coordinators and complex work, or "the newest
+Sonnet" for simple fixes.
+
 ## Issue templates
 
-Some planning prompts expect their issue to have a set shape. The shape is kept as a template in
+Some prompts expect their issue to have a set shape. The shape is kept as a template in
 `templates/`, which a person or a breakdown session copies and fills in to write the issue. The
 prompt reads the issue, not the template.
 
 | Template | Prompt that carries out the issue |
 | -- | -- |
 | `templates/autonomi-x0x-app-architecture-issue.md` | `autonomi-x0x-app-architecture-grill` |
+| `templates/claude-model-release-issue.md` | `claude-model-release` |
 
 ## Workspaces
 

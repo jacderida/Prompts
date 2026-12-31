@@ -156,9 +156,9 @@ Every `hitl` issue that is not a planning issue, whether research or concrete, a
 them.
 
 Finally, I want a coordination issue whenever the session produces more than one output issue. It
-is a `hitl` issue in the `Planning` project, and we can always use the latest Opus model for it.
-Title it "Planning coordination: <subject>", label it `coordination` as well as `hitl`, so
-coordination issues can be found by label, and make the first line of its description
+is a `hitl` issue in the `Planning` project, and we can always use the newest Opus in Linear's
+`model` group for it. Title it "Planning coordination: <subject>", label it `coordination` as well
+as `hitl`, so coordination issues can be found by label, and make the first line of its description
 ``**Prompt to use:** `coordinate-breakdown` ``. Its purpose is for a human to start another agent
 session, from time to time, that keeps the whole effort on track and moves it towards the point
 where we can write concrete implementation issues. Unlike the coordination issues in my other

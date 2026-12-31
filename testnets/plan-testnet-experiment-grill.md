@@ -345,8 +345,8 @@ Propose a coordination issue for the stage. I may decline it, but you must propo
 **Prompt to use:** `coordinate-watch`
 ```
 
-Agree its model label with me. Recommend `claude-opus-5`. Its description has these sections, in
-this order:
+Agree its model label with me. Recommend the newest Opus in Linear's `model` group. Its description
+has these sections, in this order:
 
 - `Summary`: the question, the runs in this stage and what each contributes, in a few lines.
 - `Issues`: a table with the columns order, issue, kind (`afk` or `hitl`), model, run with and

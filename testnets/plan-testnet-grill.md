@@ -145,8 +145,8 @@ labelled `coordination` as well as `hitl`, and related to every issue it lists. 
 **Prompt to use:** `coordinate-watch`
 ```
 
-Agree its model label with me during the interview, as for the others. Recommend `claude-opus-5`.
-Its description has these sections, in this order:
+Agree its model label with me during the interview, as for the others. Recommend the newest Opus in
+Linear's `model` group. Its description has these sections, in this order:
 
 - `Summary`: what the plan tests and what each issue contributes, in a few lines.
 - `Issues`: a table with the columns order, issue, kind (`afk` or `hitl`), model, run with and

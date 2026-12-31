@@ -122,10 +122,10 @@ well as `hitl`, related to every issue it lists, whose first line is:
 **Prompt to use:** `coordinate-watch`
 ```
 
-Agree its model label with me, recommending `claude-opus-5`. Its description has these sections: a
-`Summary`; an `Issues` table with order, issue, kind (`afk` or `hitl`), model, the exact
-`antops submit <job type> <issue>` command and blockers; `Order`; `Checks to make by hand`; and
-`Done means`. I may decline it, but you must propose it.
+Agree its model label with me, recommending the newest Opus in Linear's `model` group. Its
+description has these sections: a `Summary`; an `Issues` table with order, issue, kind (`afk` or
+`hitl`), model, the exact `antops submit <job type> <issue>` command and blockers; `Order`;
+`Checks to make by hand`; and `Done means`. I may decline it, but you must propose it.
 
 Once the coordination issue exists, put it on my list for today. If the `workday` command is
 available, run `workday add <identifier> --source planning` with the coordination issue's identifier.

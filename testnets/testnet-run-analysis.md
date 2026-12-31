@@ -209,10 +209,10 @@ any issue until no decision is open.
 
 ### 4. Choose the model label
 
-Each issue gets one label from the `model` group. Recommend `claude-sonnet-5-5` for a simple fix:
-one place in the code, a clear change and a test. Recommend `claude-opus-5-5` for a fix that
-touches several parts of the tool, changes behaviour other commands rely on, involves Terraform or
-a provider's API in ways the code does not yet handle, or is hard to test. Give your reason in a
+Each issue gets one label from Linear's `model` group. Recommend the newest Sonnet in the group for
+a simple fix: one place in the code, a clear change and a test. Recommend the newest Opus for a fix
+that touches several parts of the tool, changes behaviour other commands rely on, involves Terraform
+or a provider's API in ways the code does not yet handle, or is hard to test. Give your reason in a
 line, and apply the label I agree.
 
 ### 5. Write the issues
