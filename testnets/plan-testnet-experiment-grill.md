@@ -261,16 +261,19 @@ an issue that lacks the sections it needs, so:
   and is titled `Comparison: <the question it answers>`, as "Issue titles" describes. Its command
   in the coordination issue is `antops submit maintenance-run <issue>`.
 - It runs `saorsa-deploy`, so it must meet what the maintenance runner asks of such an issue. Read
-  this file before you write it, and follow it exactly:
+  these two files before you write it, and follow them exactly. The first has the rules for any
+  registered tool, and the second has the facts about `saorsa-deploy`:
 
   ```
-  /home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-maintenance-from-issue/saorsa-deploy.md
+  /home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-maintenance-from-issue/tools.md
+  /home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-maintenance-from-issue/tools/saorsa-deploy.md
   ```
 
-  If the file does not exist, stop and tell me to update my antops checkout with `git pull`. It
-  asks for an exact `saorsa-deploy` version, which is the one the runs used, and for the headings
-  `## Purpose`, `## Target`, `## Procedure`, `## Preconditions`, `## Validation`,
-  `## Stop conditions` and `## Hard ceiling`. Agree the hard ceiling with me.
+  If either file does not exist, stop and tell me to update antops by running `just install` in my
+  antops checkout. The rules ask for an exact `saorsa-deploy` version, which is the one the runs
+  used. A comparison can destroy retained stacks, so it counts as a run that changes something, and
+  needs the headings `## Purpose`, `## Target`, `## Procedure`, `## Preconditions`,
+  `## Validation`, `## Stop conditions` and `## Hard ceiling`. Agree the hard ceiling with me.
 - `## Target` names the deployments the comparison reads and the retained stacks it may destroy.
   The runner touches nothing the issue does not name.
 - `## Procedure` gives every command literally, checked against the tool's `--help`. Add a

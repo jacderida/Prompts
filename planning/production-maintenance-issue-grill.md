@@ -78,9 +78,18 @@ The issue does not need any particular headings, but whoever reads it must be ab
   based on how long the work should take, plus some margin. There is a default of 3 hours if an
   issue does not state a ceiling, but that is only a safety net, so always state one.
 
-If the run uses `saorsa-deploy`, the issue must instead follow the template for those runs, which
-pins the version of the tool and has a fixed set of headings. An `Apply registry migrations after
-...` issue in the `Maintenance Runs` project is an example.
+If the run uses a registered tool, the issue must also follow the rules for those runs.
+`antops tools ls` prints the registered tools, and `saorsa-deploy` is one. Read this file before you
+write the issue, and follow it exactly:
+
+```
+/home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-maintenance-from-issue/tools.md
+```
+
+It asks for an exact version of each registered tool and, when one is used to change something, for
+a fixed set of headings. If there is a `tools/<name>.md` beside it for a tool the run uses, read that
+too. If `tools.md` does not exist, stop and tell me to update antops by running `just install` in my
+antops checkout.
 
 Do not plan a rollback. If something goes wrong, the cause should be found and fixed forward,
 either during the run or in a follow-up issue.
