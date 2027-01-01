@@ -79,8 +79,10 @@ The issue does not need any particular headings, but whoever reads it must be ab
   issue does not state a ceiling, but that is only a safety net, so always state one.
 
 If the run uses a registered tool, the issue must also follow the rules for those runs.
-`antops tools ls` prints the registered tools, and `saorsa-deploy` is one. Read this file before you
-write the issue, and follow it exactly:
+`antops tools ls` prints the registered tools. `ant-fleet` administers the production fleet: its node
+services, volumes, Telegraf and bootstraps. `saorsa-deploy` covers testnets, the production clients
+and the few `prod` commands that `ant-fleet` does not have. Where both tools have a command, use the
+one in `ant-fleet`. Read this file before you write the issue, and follow it exactly:
 
 ```
 /home/chris/dev/gitlab.com/autonomi-private/antops/.claude/skills/run-maintenance-from-issue/tools.md

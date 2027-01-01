@@ -2,8 +2,8 @@
 name: rollout-watch-prep-grill
 description: Grill the user to plan the rollout watch for a production release. Reads the release
 issue for its PRs, looks at the changes in each, and agrees verification instructions that agents
-can follow using saorsa-deploy, Elasticsearch logs and Influx metrics. The result is written into
-the description of the rollout watch issue.
+can follow using ant-fleet, saorsa-deploy, Elasticsearch logs and Influx metrics. The result is
+written into the description of the rollout watch issue.
 ---
 
 Grill the user relentlessly about a plan for the release rollout watch.
@@ -59,9 +59,21 @@ have a look at the changes for each PR, with a view to helping me define what sh
 rollout watch. The directory we are currently in contains the source code for the release in various
 crates, with the RC branches checked out.
 
-For verification, we may need to develop some ad-hoc tools or use commands in `saorsa-deploy`, or
-just provide instructions agents can use to perform the verification. The source code for the
-`saorsa-deploy` tool has been added to this session.
+For verification, we may need to develop some ad-hoc tools or use commands in `ant-fleet` or
+`saorsa-deploy`, or just provide instructions agents can use to perform the verification. The source
+code for both tools has been added to this session.
+
+`ant-fleet` administers the production fleet. Where both tools have a command, use the one in
+`ant-fleet`. These commands only read:
+
+- `ant-fleet rollout-watch` reports how far the rollout has got, and how the new version compares
+  with the old.
+- `ant-fleet webrtc-coverage`, `webrtc-handshake-warns` and `sctp-association-errors` each check one
+  aspect of the new version.
+- `ant-fleet rss-slope` reports how fast the nodes' memory is growing. It is a record, not a check.
+- `ant-fleet bootstrap status` reports on the production bootstraps.
+
+Its `README.md` describes each command and what its results mean.
 
 The logs for our own fleet are available in an Elasticsearch instance. That can be accessed via this
 environment variables:
